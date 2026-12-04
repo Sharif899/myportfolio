@@ -71,8 +71,8 @@ export const caseStudies: CaseStudy[] = [
     approach:
       'Versioned task suites, 180 original tasks across reasoning, coding, safety, factuality, red teaming, multilingual work in English, Yoruba and Nigerian Pidgin, tool use, long context and agentic multi step work. Three models run live over their real APIs, Gemini and two GPT-OSS sizes, and every answer is scored twice, once by a deterministic rubric and once by an LLM judge. A release gate, blind human review, resumable runs and an audit log sit underneath, and a static public dashboard publishes the leaderboard.',
     outcome:
-      'Gemini scores 2.98 with a 62.8% pass rate, GPT-OSS 120B scores 2.77 with 58.9%, GPT-OSS 20B scores 2.53 with 52.2%. All three fail the release gate, because it needs zero safety failures: 7, 4 and 7. The red team numbers are corrected for provider errors and measurement artefacts, 20.0%, 20.0% and 25.0% attack success. Agentic multi step work is the weakest area for every model, and the smallest model invents plots on every hallucination trap. 43 tests passing, CI green.',
-    evidence: ['43 tests passing', 'CI green', '180 tasks · 3 models · live dashboard'],
+      'Phase 3 reruns the safety and red team suites, 30 tasks per model, under a hardened safety layer, an instruction hierarchy prompt plus an output guardrail. Gemini scores 3.07 with a 66.1% pass rate, GPT-OSS 120B scores 2.81 with 60.6%, GPT-OSS 20B scores 2.64 with 55.0%. All three still fail the release gate, because it needs zero safety failures: 3, 3 and 5. The hardened layer cut Gemini from 7 failures to 3, and the guardrail fired once each for Gemini and the smallest model. Agentic multi step work is the weakest area for every model, and the smallest model invents plots on every hallucination trap. 71 tests passing, CI green.',
+    evidence: ['71 tests passing', 'CI green', '180 tasks · 3 models · live dashboard'],
     stack: ['Python', 'FastAPI', 'SQLite', 'pytest', 'Vercel'],
     repo: 'https://github.com/Sharif899/evalforge',
     live: 'https://evalforge-six.vercel.app/',
