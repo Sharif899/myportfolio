@@ -49,14 +49,8 @@ export default function CaseStudies() {
                 aria-labelledby={`case-${study.id}`}
                 className="grid gap-6 rounded-sm border border-hairline bg-surface p-6 md:grid-cols-[220px_1fr] md:gap-10 md:p-10"
               >
-                {/* Fact column: alternates sides so the nine entries do not read as one repeated card */}
-                <div
-                  className={
-                    i % 2 === 1
-                      ? 'border-b border-hairline pb-5 md:order-2 md:border-b-0 md:border-l md:pb-0 md:pl-8'
-                      : 'border-b border-hairline pb-5 md:border-b-0 md:border-r md:pb-0 md:pr-8'
-                  }
-                >
+                {/* Fact column: always on the left, so a long title in the wide column never runs into the case number */}
+                <div className="border-b border-hairline pb-5 md:border-b-0 md:border-r md:pb-0 md:pr-8">
                   <p className="font-display text-4xl font-medium text-pine">
                     {study.index}
                   </p>
@@ -102,10 +96,10 @@ export default function CaseStudies() {
                 </div>
 
                 {/* Narrative column */}
-                <div className={i % 2 === 1 ? 'md:order-1' : ''}>
+                <div>
                   <h3
                     id={`case-${study.id}`}
-                    className="font-display text-2xl font-medium leading-snug text-ink md:text-3xl"
+                    className="break-words font-display text-2xl font-medium leading-snug text-ink md:text-3xl"
                   >
                     {study.title}
                   </h3>
@@ -137,7 +131,7 @@ export default function CaseStudies() {
           <div className="mt-16 md:mt-20">
             <h3 className="font-display text-2xl font-medium text-ink">More work</h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
-              Four more evaluation tools, one live product, five earlier builds.
+              Five more evaluation tools, one dispatch platform and one live product.
               Listed briefly. The case studies above are the argument.
             </p>
             <ul className="mt-8 divide-y divide-hairline border-y border-hairline">
