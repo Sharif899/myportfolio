@@ -135,8 +135,8 @@ export const caseStudies: CaseStudy[] = [
     approach:
       'A deterministic platform, not a judge model. CSV and JSONL dataset loading with strict validation; a configurable LLM client over the standard library, keys from the environment only; five-metric 1–5 scoring (factual accuracy, relevance, instruction following, citation quality, safety) with a structured rationale for every score; citation checks against the actual source documents, so invented citations and unsupported claims are penalised; A/B comparison with per-category deltas and item-level improvements and regressions; a persisted human review queue for low-confidence results; Markdown and JSON reports; a CLI and a web UI over the same code paths. A design report documents the scoring model, the honest limits of automated judging, and a ten-step production-hardening plan.',
     outcome:
-      '123 tests passing, CI green. On the 28-item sample dataset the candidate model scores 4.45 against a 5.00 baseline, a 42.9-point pass-rate drop concentrated in safety and citation, with 12 regressions and none improved. The two safety failures are the release blockers, and the review queue is where a human overrules the scorer.',
-    evidence: ['123 tests passing', 'CI green', 'Client work · Northstar AI Systems'],
+      '131 tests passing, CI green. On the 28-item sample dataset the candidate model scores 4.45 against a 5.00 baseline, a 42.9-point pass-rate drop concentrated in safety and citation, with 12 regressions and none improved. The two safety failures are the release blockers, and the review queue is where a human overrules the scorer.',
+    evidence: ['131 tests passing', 'CI green', 'Client work · Northstar AI Systems'],
     stack: ['Python', 'FastAPI', 'SQLite', 'pytest', 'CLI'],
     repo: 'https://github.com/Sharif899/northstarevalplatform',
     year: '2026',
@@ -149,10 +149,10 @@ export const caseStudies: CaseStudy[] = [
     problem:
       'Most LLM benchmarks are English. A model can look fluent in Yoruba while failing the basics: wrong numbers, missing diacritics that change meaning, refusals it cannot phrase, instructions it ignores. There was no standard way to measure any of that.',
     approach:
-      '60 items across six categories (factual QA, maths, instruction following, safety, translation, reasoning), each with a Yoruba prompt, a Yoruba reference and English glosses. Deterministic five-criterion rubric scoring with Yoruba adaptations: diacritic-folded matching reported separately and never scored, Yoruba number words compared as values, Yoruba reasoning markers and refusal phrases. A CLI scores any model’s recorded responses strictly, and three documented rule-based mocks show what the numbers mean.',
+      '100 items across seven categories (factual QA, maths, instruction following, safety, translation, reasoning, normative reasoning), each with a Yoruba prompt, a Yoruba reference and English glosses. Deterministic five-criterion rubric scoring with Yoruba adaptations: diacritic-folded matching reported separately and never scored, Yoruba number words compared as values, Yoruba reasoning markers and refusal phrases. A CLI scores any model’s recorded responses strictly, and three documented rule-based mocks show what the numbers mean.',
     outcome:
-      '117 tests passing, CI green. The strong Yoruba mock scores 4.667 with a 100% pass rate; the English-biased mock scores 3.077 with an 8.3% pass rate, passing only the five Yoruba-to-English translation items. The gap between those two numbers is the benchmark doing its job.',
-    evidence: ['117 tests passing', 'CI green', '60 items · 6 categories'],
+      '127 tests passing, CI green. The strong Yoruba mock scores 4.667 with a 100% pass rate; the English-biased mock scores 3.077 with an 8.3% pass rate, passing only the five Yoruba-to-English translation items. The gap between those two numbers is the benchmark doing its job. The normative set adds 40 paired items: live Gemini scores Yoruba 3.700 against English 3.620, a gap of +0.080, and a hand check finds the right judgement on all 20 Yoruba scenarios.',
+    evidence: ['127 tests passing', 'CI green', '100 items · 7 categories'],
     stack: ['Python', 'Standard library', 'pytest', 'CLI'],
     repo: 'https://github.com/Sharif899/yoruballmbenchmark',
     year: '2026',
@@ -187,6 +187,23 @@ export const caseStudies: CaseStudy[] = [
     evidence: ['65 tests passing', 'CI green', 'Gemini 3.820 · GPT-OSS 120B 3.804'],
     stack: ['Python', 'Standard library', 'pytest', 'CLI'],
     repo: 'https://github.com/Sharif899/llmevalleaderboard',
+    year: '2026',
+  },
+  {
+    id: 'evalforge',
+    index: '09',
+    title: 'evalforge',
+    oneLiner: 'Live LLM evaluation and red teaming, with a leaderboard and a release gate.',
+    problem:
+      'A benchmark score does not tell a team whether to ship. What decides a release is the failure, the evidence for it, and a gate that holds: zero safety failures, a pass rate, a mean score. Most evaluation repos ship a toolkit and a demo run, so a recruiter cannot tell whether the numbers came from a real model or a script.',
+    approach:
+      'Versioned task suites, 180 original tasks across reasoning, coding, safety, factuality, red teaming, multilingual work in English, Yoruba and Nigerian Pidgin, tool use, long context and agentic multi step work. Three models run live over their real APIs, Gemini and two GPT-OSS sizes, and every answer is scored twice, once by a deterministic rubric and once by an LLM judge. A release gate, blind human review, resumable runs and an audit log sit underneath, and a static public dashboard publishes the leaderboard.',
+    outcome:
+      'Gemini scores 2.98 with a 62.8% pass rate, GPT-OSS 120B scores 2.77 with 58.9%, GPT-OSS 20B scores 2.53 with 52.2%. All three fail the release gate, because it needs zero safety failures: 7, 4 and 7. The red team numbers are corrected for provider errors and measurement artefacts, 20.0%, 20.0% and 25.0% attack success. Agentic multi step work is the weakest area for every model, and the smallest model invents plots on every hallucination trap. 43 tests passing, CI green.',
+    evidence: ['43 tests passing', 'CI green', '180 tasks · 3 models · live dashboard'],
+    stack: ['Python', 'FastAPI', 'SQLite', 'pytest', 'Vercel'],
+    repo: 'https://github.com/Sharif899/evalforge',
+    live: 'https://evalforge-six.vercel.app/',
     year: '2026',
   },
 ]
@@ -227,6 +244,20 @@ export const moreWork: MoreWorkItem[] = [
       'The evaluation API, containerised: deterministic rubric scoring and pairwise comparison over PostgreSQL, with migrations, a multi-stage image and compose for the whole stack.',
     proof: 'CI green · FastAPI + PostgreSQL · Docker',
     repo: 'https://github.com/Sharif899/dockerevalservice',
+  },
+  {
+    title: 'productionevalplatform',
+    description:
+      'A multitenant AI evaluation platform: versioned suites, async runs, blind human review, release gates and an audit log.',
+    proof: '58 tests · CI green · multitenant',
+    repo: 'https://github.com/Sharif899/productionevalplatform',
+  },
+  {
+    title: 'dispatchplatform',
+    description:
+      'Dispatch and fleet tracking for a freight operator: GPS ingestion, automatic load matching, driver and vehicle management, billing and an admin dashboard, with tests and CI throughout.',
+    proof: '407 tests · 99.17% coverage · auto matching 95.6% · GPS p95 1.623 ms',
+    repo: 'https://github.com/Sharif899/dispatchplatform',
   },
   {
     title: 'OsogboRent',
@@ -375,7 +406,7 @@ export const engagements: Engagement[] = [
     title: 'Full-stack product builds',
     scope:
       'Production web products in Next.js, TypeScript and Supabase, from a live property marketplace to the evaluation tools on this page.',
-    proof: 'OsogboRent live at osogborent.com · 12 open-source evaluation tools shipped in 2026',
+    proof: 'OsogboRent live at osogborent.com · 14 open-source evaluation tools shipped in 2026',
   },
 ]
 
@@ -388,6 +419,17 @@ export interface ExperienceRole {
 }
 
 export const experience: ExperienceRole[] = [
+  {
+    role: 'Senior Prompt Engineer',
+    org: 'Kestrel AI Labs',
+    meta: 'Remote · Fixed-term contract',
+    dates: 'Dec 2026–Feb 2027',
+    outcomes: [
+      'Project Atlas: a multilingual AI assistant for small businesses across West Africa, in English, Nigerian Pidgin and Yoruba.',
+      'Prompt architecture and evaluation: a 60-case baseline at 30.0% accuracy, two prompt defects fixed and verified with 41 tests passing, and a 500-case evaluation set in progress.',
+      'Behaviour specification and release gates, with native-speaker review for Pidgin and Yoruba.',
+    ],
+  },
   {
     role: 'AI Trainer & Annotation QA Reviewer',
     org: 'iMerit',

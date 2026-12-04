@@ -35,7 +35,7 @@ export default function Hero() {
             {' · '}
             <a className="text-link" href="#experience">12,000+ responses scored at 99% quality</a>
             {' · '}
-            <a className="text-link" href="#work">12 open-source evaluation tools</a>
+            <a className="text-link" href="#work">14 open-source evaluation tools</a>
           </p>
         </Reveal>
 
@@ -46,9 +46,10 @@ export default function Hero() {
               <ArrowDown size={16} aria-hidden="true" />
             </a>
             <p className="mt-6 max-w-2xl border-l-2 border-pine pl-4 text-base leading-relaxed text-ink-muted">
-              I ran live red teaming and a live evaluation leaderboard
-              against Gemini and GPT-OSS 120B, and I am taking on remote
-              evaluation and engineering work. Write to me:{' '}
+              I am Senior Prompt Engineer at Kestrel AI Labs, building
+              Project Atlas, a multilingual assistant for small businesses
+              across West Africa, and I shipped evalforge, a live evaluation
+              and red teaming platform. Write to me:{' '}
               <a className="text-link" href={`mailto:${siteConfig.email}`}>
                 {siteConfig.email}
               </a>

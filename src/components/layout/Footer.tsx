@@ -48,7 +48,7 @@ export default function Footer() {
           <p>© 2026 Sherif Olabode. All rights reserved.</p>
           <p>
             Built by hand with Next.js. No template, no tracking, no cookies.
-            Last updated 25 November 2026.
+            Last updated 4 December 2026.
           </p>
         </div>
       </div>
