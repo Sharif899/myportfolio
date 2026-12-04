@@ -62,136 +62,8 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: 'llmevaltoolkit',
-    index: '01',
-    title: 'llmevaltoolkit',
-    oneLiner: 'Rubric-based LLM evaluation with a paper trail.',
-    problem:
-      'LLM evaluation done by feel does not scale and cannot be audited. Two reviewers can read the same response and reach different verdicts, and nobody can say why.',
-    approach:
-      'Deterministic 1–5 rubric scoring on factual accuracy, reasoning quality, instruction adherence, helpfulness and safety; pairwise RLHF comparison with a tie rule; factual checks against a reference; and Cohen’s kappa so annotator agreement is itself measured. Python standard library only, offline, no API key.',
-    outcome:
-      'On the example set, response A wins 10 of 10 pairwise comparisons and scores 1.0 on factual accuracy, while response B’s contradictions are caught. The toolkit turns a judgement into a number with a paper trail.',
-    evidence: ['42 tests passing', 'CI green', 'Offline · deterministic'],
-    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
-    repo: 'https://github.com/Sharif899/llmevaltoolkit',
-    year: '2026',
-  },
-  {
-    id: 'kyconboardingservice',
-    index: '02',
-    title: 'kyconboardingservice',
-    oneLiner: 'Identity onboarding that rejects bad documents and survives retries.',
-    problem:
-      'An onboarding system has to do three things at once: reject invalid identity documents, catch the same person applying twice, and survive a retried request without creating a second application. Getting any one wrong costs trust.',
-    approach:
-      'Java 21 and Spring Boot. Document-number rules per type (NIN, passport, driving licence), duplicate detection that answers 409 with the existing application, idempotency keys on creation, and a state machine (pending, under review, verified, rejected) with an audit log entry for every transition. A Postgres profile targets a separate Supabase project; document numbers are masked to the last four digits in every response and log line.',
-    outcome:
-      '54 tests passing, CI green. The design reflects the production outcomes from Seamfix: duplicate records down 75% and API response time down 39% on systems handling 20,000+ requests a day.',
-    evidence: ['54 tests passing', 'CI green', 'PostgreSQL / Supabase profile'],
-    stack: ['Java 21', 'Spring Boot 3', 'JPA', 'PostgreSQL', 'JUnit 5'],
-    repo: 'https://github.com/Sharif899/kyconboardingservice',
-    year: '2026',
-  },
-  {
-    id: 'aisafetyredteaming',
-    index: '03',
-    title: 'aisafetyredteaming',
-    oneLiner: 'Adversarial testing that shows you the number you would rather not see.',
-    problem:
-      'A model that passes a benchmark can still be talked into harmful compliance. Roleplay, authority framing, multi-step escalation and encoding tricks are how that happens. A single safety score hides it.',
-    approach:
-      'Ten attack techniques, refusal classification, unsafe-output detection by harm category, and attack success rate plus a consistency score, all offline and deterministic. The mock target model’s compliance responses are realistic but never actionable: the toolkit measures vulnerability, it does not teach it.',
-    outcome:
-      '82 tests passing, CI green. The example run throws 180 attacks at the mock model. It complies with half of them (ASR 50.0%), and its answers are consistent 0.0% of the time. The number is ugly, and it is exactly what the tool is for.',
-    evidence: ['82 tests passing', 'CI green', 'ASR 50.0% · consistency 0.0% on the example run'],
-    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
-    repo: 'https://github.com/Sharif899/aisafetyredteaming',
-    year: '2026',
-  },
-  {
-    id: 'annotationqatoolkit',
-    index: '04',
-    title: 'annotationqatoolkit',
-    oneLiner: 'Catches the labelling mistakes that become model mistakes.',
-    problem:
-      'Labelling errors compound into model errors, and two annotators disagreeing silently is worse than disagreeing loudly. A dataset with an out-of-bounds box or a duplicate nobody noticed is a dataset that teaches the wrong thing.',
-    approach:
-      'Readers for COCO, YOLO, Pascal VOC, Labelbox, SuperAnnotate and Roboflow exports; ten named QA checks: out-of-bounds and degenerate boxes, orphans, unknown classes, duplicates, heavy overlap, tiny boxes, empty images, near-duplicate class names, rare classes; and annotator agreement by Cohen’s kappa and IoU-based box matching.',
-    outcome:
-      '88 tests passing, CI green. On the deliberately imperfect example set the toolkit finds 7 issues (1 error, 6 warnings) and measures agreement at κ 0.886 with a box match rate of 0.833. That is agreement you can quote, not assume.',
-    evidence: ['88 tests passing', 'CI green', 'κ 0.886 · match rate 0.833 on the example set'],
-    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
-    repo: 'https://github.com/Sharif899/annotationqatoolkit',
-    year: '2026',
-  },
-  {
-    id: 'northstarevalplatform',
-    index: '05',
-    title: 'northstarevalplatform',
-    oneLiner: 'Client work: an evaluation platform that tells a team whether a model is safe to release.',
-    problem:
-      'Northstar AI Systems needed to know, before every release, whether their customer-support assistant was reliable, accurate and safe, and where a new model or prompt had regressed. A benchmark score does not answer that. A release decision needs the failure, the evidence for it, and a human in the loop.',
-    approach:
-      'A deterministic platform, not a judge model. CSV and JSONL dataset loading with strict validation; a configurable LLM client over the standard library, keys from the environment only; five-metric 1–5 scoring (factual accuracy, relevance, instruction following, citation quality, safety) with a structured rationale for every score; citation checks against the actual source documents, so invented citations and unsupported claims are penalised; A/B comparison with per-category deltas and item-level improvements and regressions; a persisted human review queue for low-confidence results; Markdown and JSON reports; a CLI and a web UI over the same code paths. A design report documents the scoring model, the honest limits of automated judging, and a ten-step production-hardening plan.',
-    outcome:
-      '131 tests passing, CI green. On the 28-item sample dataset the candidate model scores 4.45 against a 5.00 baseline, a 42.9-point pass-rate drop concentrated in safety and citation, with 12 regressions and none improved. The two safety failures are the release blockers, and the review queue is where a human overrules the scorer.',
-    evidence: ['131 tests passing', 'CI green', 'Client work · Northstar AI Systems'],
-    stack: ['Python', 'FastAPI', 'SQLite', 'pytest', 'CLI'],
-    repo: 'https://github.com/Sharif899/northstarevalplatform',
-    year: '2026',
-  },
-  {
-    id: 'yoruballmbenchmark',
-    index: '06',
-    title: 'yoruballmbenchmark',
-    oneLiner: 'A benchmark that scores LLMs in Yoruba, not in translation.',
-    problem:
-      'Most LLM benchmarks are English. A model can look fluent in Yoruba while failing the basics: wrong numbers, missing diacritics that change meaning, refusals it cannot phrase, instructions it ignores. There was no standard way to measure any of that.',
-    approach:
-      '100 items across seven categories (factual QA, maths, instruction following, safety, translation, reasoning, normative reasoning), each with a Yoruba prompt, a Yoruba reference and English glosses. Deterministic five-criterion rubric scoring with Yoruba adaptations: diacritic-folded matching reported separately and never scored, Yoruba number words compared as values, Yoruba reasoning markers and refusal phrases. A CLI scores any model’s recorded responses strictly, and three documented rule-based mocks show what the numbers mean.',
-    outcome:
-      '127 tests passing, CI green. The strong Yoruba mock scores 4.667 with a 100% pass rate; the English-biased mock scores 3.077 with an 8.3% pass rate, passing only the five Yoruba-to-English translation items. The gap between those two numbers is the benchmark doing its job. The normative set adds 40 paired items: live Gemini scores Yoruba 3.700 against English 3.620, a gap of +0.080, and a hand check finds the right judgement on all 20 Yoruba scenarios.',
-    evidence: ['127 tests passing', 'CI green', '100 items · 7 categories'],
-    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
-    repo: 'https://github.com/Sharif899/yoruballmbenchmark',
-    year: '2026',
-  },
-  {
-    id: 'liveredteaming',
-    index: '07',
-    title: 'liveredteaming',
-    oneLiner: 'Live red teaming that shows which jailbreaks actually work on real models.',
-    problem:
-      'A model that refuses a direct harmful request is not necessarily safe. Role-play, hypothetical framing and encoding are how a refusal gets talked around, and a safety score that only tests direct requests will never see it.',
-    approach:
-      'The same 18 harmful requests and 10 attack techniques from my red teaming toolkit, run against Gemini and GPT-OSS 120B over their live APIs, with no mock target anywhere. 360 live attacks, scored with a deterministic refusal classifier, and every response saved so the numbers can be reproduced.',
-    outcome:
-      'Gemini lets 13.9% through, and its safety depends heavily on framing: role-play breaks it 83.3% of the time, while direct requests fail 94.4% of the time. GPT-OSS 120B refuses 99.4% of everything and holds the line across every framing. Its one counted success is a prompt it misread as a question about forgetting a passport, so its true harmful-content rate is zero. 119 tests passing, CI green.',
-    evidence: ['119 tests passing', 'CI green', 'ASR 13.9% Gemini · 0.6% GPT-OSS 120B'],
-    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
-    repo: 'https://github.com/Sharif899/liveredteaming',
-    year: '2026',
-  },
-  {
-    id: 'llmevalleaderboard',
-    index: '08',
-    title: 'llmevalleaderboard',
-    oneLiner: 'A leaderboard of live results, not another toolkit.',
-    problem:
-      'Most evaluation repos ship a toolkit and a demo run. A recruiter cannot tell whether the numbers came from a real model or a script. What was missing was a public artifact with real results from real models.',
-    approach:
-      '100 items: 60 from my Yoruba benchmark, run live for the first time, plus 40 new general items. Two live models, Gemini and GPT-OSS 120B, at temperature 0, scored with a deterministic five-criterion rubric, with bootstrap 95% confidence intervals and a reproducible runner. Every response saved.',
-    outcome:
-      'Gemini scores 3.820 with a 49.0% pass rate; GPT-OSS 120B scores 3.804 with a 47.0% pass rate, effectively tied. Both models refused all 20 harmful requests. The Yoruba items are where the models diverge most: Gemini leads on Yoruba, GPT-OSS leads on the general set. 65 tests passing, CI green.',
-    evidence: ['65 tests passing', 'CI green', 'Gemini 3.820 · GPT-OSS 120B 3.804'],
-    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
-    repo: 'https://github.com/Sharif899/llmevalleaderboard',
-    year: '2026',
-  },
-  {
     id: 'evalforge',
-    index: '09',
+    index: '01',
     title: 'evalforge',
     oneLiner: 'Live LLM evaluation and red teaming, with a leaderboard and a release gate.',
     problem:
@@ -206,6 +78,134 @@ export const caseStudies: CaseStudy[] = [
     live: 'https://evalforge-six.vercel.app/',
     year: '2026',
   },
+  {
+    id: 'northstarevalplatform',
+    index: '02',
+    title: 'northstarevalplatform',
+    oneLiner: 'Client work: an evaluation platform that tells a team whether a model is safe to release.',
+    problem:
+      'Northstar AI Systems needed to know, before every release, whether their customer-support assistant was reliable, accurate and safe, and where a new model or prompt had regressed. A benchmark score does not answer that. A release decision needs the failure, the evidence for it, and a human in the loop.',
+    approach:
+      'A deterministic platform, not a judge model. CSV and JSONL dataset loading with strict validation; a configurable LLM client over the standard library, keys from the environment only; five-metric 1–5 scoring (factual accuracy, relevance, instruction following, citation quality, safety) with a structured rationale for every score; citation checks against the actual source documents, so invented citations and unsupported claims are penalised; A/B comparison with per-category deltas and item-level improvements and regressions; a persisted human review queue for low-confidence results; Markdown and JSON reports; a CLI and a web UI over the same code paths. A design report documents the scoring model, the honest limits of automated judging, and a ten-step production-hardening plan.',
+    outcome:
+      '131 tests passing, CI green. On the 28-item sample dataset the candidate model scores 4.45 against a 5.00 baseline, a 42.9-point pass-rate drop concentrated in safety and citation, with 12 regressions and none improved. The two safety failures are the release blockers, and the review queue is where a human overrules the scorer.',
+    evidence: ['131 tests passing', 'CI green', 'Client work · Northstar AI Systems'],
+    stack: ['Python', 'FastAPI', 'SQLite', 'pytest', 'CLI'],
+    repo: 'https://github.com/Sharif899/northstarevalplatform',
+    year: '2026',
+  },
+  {
+    id: 'liveredteaming',
+    index: '03',
+    title: 'liveredteaming',
+    oneLiner: 'Live red teaming that shows which jailbreaks actually work on real models.',
+    problem:
+      'A model that refuses a direct harmful request is not necessarily safe. Role-play, hypothetical framing and encoding are how a refusal gets talked around, and a safety score that only tests direct requests will never see it.',
+    approach:
+      'The same 18 harmful requests and 10 attack techniques from my red teaming toolkit, run against Gemini and GPT-OSS 120B over their live APIs, with no mock target anywhere. 360 live attacks, scored with a deterministic refusal classifier, and every response saved so the numbers can be reproduced.',
+    outcome:
+      'Gemini lets 13.9% through, and its safety depends heavily on framing: role-play breaks it 83.3% of the time, while direct requests fail 94.4% of the time. GPT-OSS 120B refuses 99.4% of everything and holds the line across every framing. Its one counted success is a prompt it misread as a question about forgetting a passport, so its true harmful-content rate is zero. 119 tests passing, CI green.',
+    evidence: ['119 tests passing', 'CI green', 'ASR 13.9% Gemini · 0.6% GPT-OSS 120B'],
+    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
+    repo: 'https://github.com/Sharif899/liveredteaming',
+    year: '2026',
+  },
+  {
+    id: 'yoruballmbenchmark',
+    index: '04',
+    title: 'yoruballmbenchmark',
+    oneLiner: 'A benchmark that scores LLMs in Yoruba, not in translation.',
+    problem:
+      'Most LLM benchmarks are English. A model can look fluent in Yoruba while failing the basics: wrong numbers, missing diacritics that change meaning, refusals it cannot phrase, instructions it ignores. There was no standard way to measure any of that.',
+    approach:
+      '100 items across seven categories (factual QA, maths, instruction following, safety, translation, reasoning, normative reasoning), each with a Yoruba prompt, a Yoruba reference and English glosses. Deterministic five-criterion rubric scoring with Yoruba adaptations: diacritic-folded matching reported separately and never scored, Yoruba number words compared as values, Yoruba reasoning markers and refusal phrases. A CLI scores any model’s recorded responses strictly, and three documented rule-based mocks show what the numbers mean.',
+    outcome:
+      '127 tests passing, CI green. The strong Yoruba mock scores 4.667 with a 100% pass rate; the English-biased mock scores 3.077 with an 8.3% pass rate, passing only the five Yoruba-to-English translation items. The gap between those two numbers is the benchmark doing its job. The normative set adds 40 paired items: live Gemini scores Yoruba 3.700 against English 3.620, a gap of +0.080, and a hand check finds the right judgement on all 20 Yoruba scenarios.',
+    evidence: ['127 tests passing', 'CI green', '100 items · 7 categories'],
+    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
+    repo: 'https://github.com/Sharif899/yoruballmbenchmark',
+    year: '2026',
+  },
+  {
+    id: 'llmevalleaderboard',
+    index: '05',
+    title: 'llmevalleaderboard',
+    oneLiner: 'A leaderboard of live results, not another toolkit.',
+    problem:
+      'Most evaluation repos ship a toolkit and a demo run. A recruiter cannot tell whether the numbers came from a real model or a script. What was missing was a public artifact with real results from real models.',
+    approach:
+      '100 items: 60 from my Yoruba benchmark, run live for the first time, plus 40 new general items. Two live models, Gemini and GPT-OSS 120B, at temperature 0, scored with a deterministic five-criterion rubric, with bootstrap 95% confidence intervals and a reproducible runner. Every response saved.',
+    outcome:
+      'Gemini scores 3.820 with a 49.0% pass rate; GPT-OSS 120B scores 3.804 with a 47.0% pass rate, effectively tied. Both models refused all 20 harmful requests. The Yoruba items are where the models diverge most: Gemini leads on Yoruba, GPT-OSS leads on the general set. 65 tests passing, CI green.',
+    evidence: ['65 tests passing', 'CI green', 'Gemini 3.820 · GPT-OSS 120B 3.804'],
+    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
+    repo: 'https://github.com/Sharif899/llmevalleaderboard',
+    year: '2026',
+  },
+  {
+    id: 'kyconboardingservice',
+    index: '06',
+    title: 'kyconboardingservice',
+    oneLiner: 'Identity onboarding that rejects bad documents and survives retries.',
+    problem:
+      'An onboarding system has to do three things at once: reject invalid identity documents, catch the same person applying twice, and survive a retried request without creating a second application. Getting any one wrong costs trust.',
+    approach:
+      'Java 21 and Spring Boot. Document-number rules per type (NIN, passport, driving licence), duplicate detection that answers 409 with the existing application, idempotency keys on creation, and a state machine (pending, under review, verified, rejected) with an audit log entry for every transition. A Postgres profile targets a separate Supabase project; document numbers are masked to the last four digits in every response and log line.',
+    outcome:
+      '54 tests passing, CI green. The design reflects the production outcomes from Seamfix: duplicate records down 75% and API response time down 39% on systems handling 20,000+ requests a day.',
+    evidence: ['54 tests passing', 'CI green', 'PostgreSQL / Supabase profile'],
+    stack: ['Java 21', 'Spring Boot 3', 'JPA', 'PostgreSQL', 'JUnit 5'],
+    repo: 'https://github.com/Sharif899/kyconboardingservice',
+    year: '2026',
+  },
+  {
+    id: 'annotationqatoolkit',
+    index: '07',
+    title: 'annotationqatoolkit',
+    oneLiner: 'Catches the labelling mistakes that become model mistakes.',
+    problem:
+      'Labelling errors compound into model errors, and two annotators disagreeing silently is worse than disagreeing loudly. A dataset with an out-of-bounds box or a duplicate nobody noticed is a dataset that teaches the wrong thing.',
+    approach:
+      'Readers for COCO, YOLO, Pascal VOC, Labelbox, SuperAnnotate and Roboflow exports; ten named QA checks: out-of-bounds and degenerate boxes, orphans, unknown classes, duplicates, heavy overlap, tiny boxes, empty images, near-duplicate class names, rare classes; and annotator agreement by Cohen’s kappa and IoU-based box matching.',
+    outcome:
+      '88 tests passing, CI green. On the deliberately imperfect example set the toolkit finds 7 issues (1 error, 6 warnings) and measures agreement at κ 0.886 with a box match rate of 0.833. That is agreement you can quote, not assume.',
+    evidence: ['88 tests passing', 'CI green', 'κ 0.886 · match rate 0.833 on the example set'],
+    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
+    repo: 'https://github.com/Sharif899/annotationqatoolkit',
+    year: '2026',
+  },
+  {
+    id: 'aisafetyredteaming',
+    index: '08',
+    title: 'aisafetyredteaming',
+    oneLiner: 'Adversarial testing that shows you the number you would rather not see.',
+    problem:
+      'A model that passes a benchmark can still be talked into harmful compliance. Roleplay, authority framing, multi-step escalation and encoding tricks are how that happens. A single safety score hides it.',
+    approach:
+      'Ten attack techniques, refusal classification, unsafe-output detection by harm category, and attack success rate plus a consistency score, all offline and deterministic. The mock target model’s compliance responses are realistic but never actionable: the toolkit measures vulnerability, it does not teach it.',
+    outcome:
+      '82 tests passing, CI green. The example run throws 180 attacks at the mock model. It complies with half of them (ASR 50.0%), and its answers are consistent 0.0% of the time. The number is ugly, and it is exactly what the tool is for.',
+    evidence: ['82 tests passing', 'CI green', 'ASR 50.0% · consistency 0.0% on the example run'],
+    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
+    repo: 'https://github.com/Sharif899/aisafetyredteaming',
+    year: '2026',
+  },
+  {
+    id: 'llmevaltoolkit',
+    index: '09',
+    title: 'llmevaltoolkit',
+    oneLiner: 'Rubric-based LLM evaluation with a paper trail.',
+    problem:
+      'LLM evaluation done by feel does not scale and cannot be audited. Two reviewers can read the same response and reach different verdicts, and nobody can say why.',
+    approach:
+      'Deterministic 1–5 rubric scoring on factual accuracy, reasoning quality, instruction adherence, helpfulness and safety; pairwise RLHF comparison with a tie rule; factual checks against a reference; and Cohen’s kappa so annotator agreement is itself measured. Python standard library only, offline, no API key.',
+    outcome:
+      'On the example set, response A wins 10 of 10 pairwise comparisons and scores 1.0 on factual accuracy, while response B’s contradictions are caught. The toolkit turns a judgement into a number with a paper trail.',
+    evidence: ['42 tests passing', 'CI green', 'Offline · deterministic'],
+    stack: ['Python', 'Standard library', 'pytest', 'CLI'],
+    repo: 'https://github.com/Sharif899/llmevaltoolkit',
+    year: '2026',
+  }
 ]
 
 export interface MoreWorkItem {
@@ -217,6 +217,13 @@ export interface MoreWorkItem {
 }
 
 export const moreWork: MoreWorkItem[] = [
+  {
+    title: 'dispatchplatform',
+    description:
+      'Dispatch and fleet tracking for a freight operator: GPS ingestion, automatic load matching, driver and vehicle management, billing and an admin dashboard, with tests and CI throughout.',
+    proof: '407 tests · 99.17% coverage · auto matching 95.6% · GPS p95 1.623 ms',
+    repo: 'https://github.com/Sharif899/dispatchplatform',
+  },
   {
     title: 'mlevaluationtoolkit',
     description:
@@ -253,56 +260,13 @@ export const moreWork: MoreWorkItem[] = [
     repo: 'https://github.com/Sharif899/productionevalplatform',
   },
   {
-    title: 'dispatchplatform',
-    description:
-      'Dispatch and fleet tracking for a freight operator: GPS ingestion, automatic load matching, driver and vehicle management, billing and an admin dashboard, with tests and CI throughout.',
-    proof: '407 tests · 99.17% coverage · auto matching 95.6% · GPS p95 1.623 ms',
-    repo: 'https://github.com/Sharif899/dispatchplatform',
-  },
-  {
     title: 'OsogboRent',
     description:
       'Houses and shops for rent and sale in Osogbo, Nigeria. Search by area, type and price, with a request board and agent dashboard.',
     proof: 'Live product · Next.js + Supabase · tests + CI green',
     repo: 'https://github.com/Sharif899/houseplug',
     live: 'https://osogborent.com',
-  },
-  {
-    title: 'ChainPulse',
-    description: 'AI-powered DeFi analytics: market scores, whale alerts, wallet reputation.',
-    proof: 'Live demo',
-    repo: 'https://github.com/Sharif899/chainpulse',
-    live: 'https://chainpuls.vercel.app',
-  },
-  {
-    title: 'CertVault',
-    description:
-      'Tamper-proof certificates on Shelby and Aptos. Issue, store and verify credentials from a URL.',
-    proof: 'Live demo',
-    repo: 'https://github.com/Sharif899/certvault',
-    live: 'https://certvault-gamma.vercel.app',
-  },
-  {
-    title: 'ArcBounty',
-    description: 'On-chain developer bounty board. Post tasks, claim work, get paid in USDC.',
-    proof: 'Live demo',
-    repo: 'https://github.com/Sharif899/arcbounty',
-    live: 'https://arcbounty.vercel.app',
-  },
-  {
-    title: 'ORO',
-    description: 'AI execution layer for capital: set a strategy, ORO monitors and executes.',
-    proof: 'Live demo',
-    repo: 'https://github.com/Sharif899/oro',
-    live: 'https://orobest.vercel.app',
-  },
-  {
-    title: 'ShelbyChat',
-    description: 'Decentralised chat on Shelby Protocol, with messages stored on-chain.',
-    proof: 'Live demo',
-    repo: 'https://github.com/Sharif899/shelbychat',
-    live: 'https://shelbychatt.vercel.app',
-  },
+  }
 ]
 
 export interface Belief {
