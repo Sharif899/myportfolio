@@ -3,7 +3,7 @@ export const siteConfig = {
   role: 'Senior AI Evaluator & Trainer',
   title: 'Sherif Olabode | Senior AI Evaluator & Trainer',
   description:
-    'I decide whether AI systems are good enough to ship. Seven years evaluating large language models, a PhD in data science, and open-source evaluation tooling that makes those judgements reproducible.',
+    'I decide whether AI systems are good enough to ship. Seven years evaluating large language models, a PhD in data science, and open source evaluation tooling that makes those judgements reproducible.',
   url: 'https://0xninofi.vercel.app',
   scholarProfile: 'https://scholar.google.com/citations?user=9wQ8BHMAAAAJ&hl=en',
   author: 'Sherif Olabode',
@@ -208,6 +208,71 @@ export const caseStudies: CaseStudy[] = [
   }
 ]
 
+export interface FlagshipBuild {
+  title: string
+  description: string
+  proof: string
+  repo: string
+  links: { label: string; href: string }[]
+}
+
+export const flagshipBuilds: FlagshipBuild[] = [
+  {
+    title: 'evalforgeservice',
+    description:
+      'Hosted LLM evaluation service. Submit a model with your own key, run scored evaluations in the background, and publish to a public leaderboard with blind human review.',
+    proof: 'Live on Render · 117 tests passing · judge enabled',
+    repo: 'https://github.com/Sharif899/evalforgeservice',
+    links: [{ label: 'Live site', href: 'https://evalforgeservice.onrender.com' }],
+  },
+  {
+    title: 'shipgate',
+    description:
+      'Release readiness gate for Jira. It scores an issue from its evidence, caps the score when a blocker is present, and explains the verdict inside Jira, Confluence and Rovo.',
+    proof: 'Codegeist 2026 submitted · 33 tests passing · live proof 94 Ready and 49 Not ready',
+    repo: 'https://github.com/Sharif899/shipgate',
+    links: [
+      { label: 'Submission', href: 'https://devpost.com/software/shipgate-2t9dpi' },
+      { label: 'Video', href: 'https://youtu.be/NAz2fbqGH9w' },
+    ],
+  },
+  {
+    title: 'voicehelpdesk',
+    description:
+      'Voice help desk in English, Yoruba and Nigerian Pidgin, with cited grounded answers, scam warnings and call scoring.',
+    proof: 'Twilio Voice AI Hackathon submitted · 18 tests passing · live on Render',
+    repo: 'https://github.com/Sharif899/voicehelpdesk',
+    links: [
+      { label: 'Live site', href: 'https://voicehelpdesk.onrender.com' },
+      { label: 'Submission', href: 'https://devpost.com/software/voicehelpdesk' },
+    ],
+  },
+  {
+    title: 'evalscore',
+    description:
+      'Paid LLM scoring API on Solana. An unpaid call returns 402, payment unlocks the evaluation, and prepaid credits are held by an Anchor program on devnet.',
+    proof: 'Encode Solana Bootcamp Weeks 1 and 2 complete · 10 seller tests and 6 Anchor tests passing',
+    repo: 'https://github.com/Sharif899/evalscore',
+    links: [],
+  },
+  {
+    title: 'safetrade',
+    description:
+      'Peer to peer Pi marketplace with escrow. Buyer payment is verified server side, release is created by the server, and disputes hold funds until resolved.',
+    proof: '45 tests passing · live site · Pi Next build, production wallet still in Pi review',
+    repo: 'https://github.com/Sharif899/safetrade',
+    links: [{ label: 'Live site', href: 'https://safetrade-eight.vercel.app/' }],
+  },
+  {
+    title: 'pioneerdesk',
+    description:
+      'Pi native help desk with grounded cited answers on KYC, migration, wallet and lockups in English, Yoruba and Nigerian Pidgin, plus scam message spotting.',
+    proof: 'Pi Next submitted · live site · mainnet listing in review',
+    repo: 'https://github.com/Sharif899/pioneerdesk',
+    links: [{ label: 'Live site', href: 'https://pioneerdesk-phi.vercel.app/' }],
+  },
+]
+
 export interface MoreWorkItem {
   title: string
   description: string
@@ -367,10 +432,10 @@ export const engagements: Engagement[] = [
     proof: '6 years at Seamfix · duplicate records −75% · API time −39%',
   },
   {
-    title: 'Full-stack product builds',
+    title: 'Full stack product builds',
     scope:
       'Production web products in Next.js, TypeScript and Supabase, from a live property marketplace to the evaluation tools on this page.',
-    proof: 'OsogboRent live at osogborent.com · 14 open-source evaluation tools shipped in 2026',
+    proof: 'OsogboRent live at osogborent.com · flagship builds live and submitted in 2026',
   },
 ]
 

@@ -1,6 +1,6 @@
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import Reveal from '@/components/ui/Reveal'
-import { caseStudies, moreWork } from '@/lib/data'
+import { flagshipBuilds, caseStudies, moreWork } from '@/lib/data'
 
 function SectionHeading({
   number,
@@ -38,9 +38,52 @@ export default function CaseStudies() {
         <SectionHeading
           number="01"
           kicker="Selected work"
-          title="Nine tools that encode how I evaluate"
-          intro="Each one started as a problem I kept running into while doing the job. All fourteen are public, all fourteen have tests, and the READMEs say where each tool stops. A tool that hides its limits is a demo, not a tool."
+          title="Flagship builds and the tools behind them"
+          intro="Live products, submitted hackathon builds and the evaluation tools behind them. Every claim below links to a repository, a live site or a submission, and the limits are stated where they matter."
         />
+
+        <Reveal>
+          <div className="mb-16 md:mb-20">
+            <h3 className="font-display text-2xl font-medium text-ink">Flagship builds</h3>
+            <ul className="mt-8 divide-y divide-hairline border-y border-hairline">
+              {flagshipBuilds.map((item) => (
+                <li key={item.title} className="py-5">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                    <div>
+                      <p className="text-base font-semibold text-ink">
+                        <a href={item.repo} className="text-link">
+                          {item.title}
+                        </a>
+                        {item.links.map((link) => (
+                          <span key={link.href}>
+                            {' · '}
+                            <a href={link.href} className="text-sm font-medium text-pine no-underline hover:underline">
+                              {link.label}
+                            </a>
+                          </span>
+                        ))}
+                      </p>
+                      <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-soft">
+                        {item.description}
+                      </p>
+                    </div>
+                    <p className="shrink-0 text-sm text-ink-muted sm:text-right">
+                      {item.proof}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-14 font-display text-2xl font-medium text-ink">
+              Nine tools that encode how I evaluate
+            </h3>
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
+              Each one started as a problem I kept running into while doing the job.
+              The READMEs say where each tool stops. A tool that hides its limits is a
+              demo, not a tool.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="flex flex-col gap-14 md:gap-20">
           {caseStudies.map((study, i) => (

@@ -35,7 +35,7 @@ export default function Hero() {
             {' · '}
             <a className="text-link" href="#experience">12,000+ responses scored at 99% quality</a>
             {' · '}
-            <a className="text-link" href="#work">14 open-source evaluation tools</a>
+            <a className="text-link" href="#work">Flagship builds and evaluation tools</a>
           </p>
         </Reveal>
 
