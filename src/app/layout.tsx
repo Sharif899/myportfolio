@@ -76,6 +76,7 @@ const personSchema = {
     'https://github.com/Sharif899',
     'https://linkedin.com/in/sherif-olabode-128306415',
     'https://x.com/0xNinofi',
+    'https://tryhackme.com/p/sherifolabode',
   ],
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Obafemi Awolowo University' },

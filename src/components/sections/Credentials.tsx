@@ -1,6 +1,6 @@
-import { ArrowUpRight, Award, GraduationCap } from 'lucide-react'
+import { ArrowUpRight, Award, GraduationCap, ShieldCheck } from 'lucide-react'
 import Reveal from '@/components/ui/Reveal'
-import { certifications, education, siteConfig } from '@/lib/data'
+import { certifications, education, siteConfig, tryHackMeProof } from '@/lib/data'
 
 export default function Credentials() {
   return (
@@ -83,6 +83,40 @@ export default function Credentials() {
                   </li>
                 ))}
               </ol>
+              <div className="mt-10 border border-hairline bg-white p-5">
+                <h4 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-ink">
+                  <ShieldCheck size={18} className="text-pine" aria-hidden="true" />
+                  Security proof
+                </h4>
+                <p className="mt-4 font-display text-lg font-medium leading-snug text-ink md:text-xl">
+                  {tryHackMeProof.title}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                  {tryHackMeProof.summary}
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label="TryHackMe proof facts">
+                  {tryHackMeProof.facts.map((fact) => (
+                    <li
+                      key={fact}
+                      className="border border-hairline px-3 py-1 text-xs font-medium text-ink-soft"
+                    >
+                      {fact}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5">
+                  <a
+                    href={tryHackMeProof.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="View TryHackMe profile, opens in a new tab"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft no-underline hover:text-pine"
+                  >
+                    View TryHackMe profile
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>

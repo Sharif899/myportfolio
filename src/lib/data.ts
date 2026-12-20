@@ -42,6 +42,7 @@ export const socialLinks = [
     icon: 'linkedin',
   },
   { label: 'X', href: 'https://x.com/0xNinofi', icon: 'twitter' },
+  { label: 'TryHackMe', href: 'https://tryhackme.com/p/sherifolabode', icon: 'external' },
   { label: 'Email', href: 'mailto:sharifninolee@gmail.com', icon: 'mail' },
 ]
 
@@ -605,6 +606,19 @@ export const certifications = [
     year: 'Feb 2025',
   },
 ]
+
+export const tryHackMeProof = {
+  title: 'TryHackMe security practice',
+  href: 'https://tryhackme.com/p/sherifolabode',
+  summary:
+    'Public profile verified 20 Dec 2026. Rank 0x5 Visionary, Top 20 percent, Bronze league, 252 questions answered, capability score 34, 16 rooms completed and First Four badge earned. No path certificate yet.',
+  facts: [
+    '0x5 Visionary',
+    'Top 20 percent',
+    '252 questions answered',
+    '16 rooms completed',
+  ],
+}
 
 export interface WritingItem {
   title: string
