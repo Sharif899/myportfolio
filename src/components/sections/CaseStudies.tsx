@@ -1,6 +1,6 @@
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import Reveal from '@/components/ui/Reveal'
-import { flagshipBuilds, caseStudies, moreWork } from '@/lib/data'
+import { flagshipBuilds, caseStudies, moreWork, contributorProof } from '@/lib/data'
 
 function SectionHeading({
   number,
@@ -71,6 +71,34 @@ export default function CaseStudies() {
                       {item.proof}
                     </p>
                   </div>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-14 font-display text-2xl font-medium text-ink">
+              Open source contributors
+            </h3>
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
+              Six external contributors have merged work across four repositories.
+              Every pull request is reviewed to senior standard, tested, and merged
+              only when it is safe and excellent. Real contributors, real merges,
+              no fake stars.
+            </p>
+            <ul className="mt-8 divide-y divide-hairline border-y border-hairline">
+              {contributorProof.map((item) => (
+                <li key={item.repo} className="py-5">
+                  <p className="text-base font-semibold text-ink">
+                    <a href={item.repoHref} className="text-link">{item.repo}</a>
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {item.people.map((person) => (
+                      <li key={person.name} className="text-sm leading-relaxed text-ink-soft">
+                        <a href={person.href} className="font-semibold text-pine no-underline hover:underline">
+                          {person.name}
+                        </a>
+                        {' · '}{person.work}
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>

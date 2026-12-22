@@ -8,7 +8,7 @@ export const siteConfig = {
   scholarProfile: 'https://scholar.google.com/citations?user=9wQ8BHMAAAAJ&hl=en',
   author: 'Sherif Olabode',
   location: 'Lagos, Nigeria · working remotely',
-  email: 'sharifninolee@gmail.com',
+  email: 'sherifolabode@gmail.com',
   keywords: [
     'LLM evaluation',
     'RLHF',
@@ -43,7 +43,7 @@ export const socialLinks = [
   },
   { label: 'X', href: 'https://x.com/0xNinofi', icon: 'twitter' },
   { label: 'TryHackMe', href: 'https://tryhackme.com/p/sherifolabode', icon: 'external' },
-  { label: 'Email', href: 'mailto:sharifninolee@gmail.com', icon: 'mail' },
+  { label: 'Email', href: 'mailto:sherifolabode@gmail.com', icon: 'mail' },
 ]
 
 export interface CaseStudy {
@@ -219,10 +219,42 @@ export interface FlagshipBuild {
 
 export const flagshipBuilds: FlagshipBuild[] = [
   {
+    title: 'StockVault',
+    description:
+      'Inventory, orders, payments and audit proof for shops, pharmacies, clinics, food stores, warehouses and distributors. Every unit accounted for, with an immutable stock movement ledger and a tamper evident audit chain.',
+    proof: '22,438 production lines · 307 tests passing · release v2.0.0 · CI green',
+    repo: 'https://github.com/Sharif899/stockvault',
+    links: [{ label: 'Release', href: 'https://github.com/Sharif899/stockvault/releases/tag/v2.0.0' }],
+  },
+  {
+    title: 'WorldwideGigs',
+    description:
+      'Live AI jobs board with verified listings, clear Nigeria eligibility labels and clean apply routes. Listings are checked daily and closed roles are removed.',
+    proof: '228 live listings checked 22 Dec 2026 · 80 Nigeria eligible · 40 worldwide',
+    repo: 'https://github.com/Sharif899/worldwidegigs',
+    links: [{ label: 'Live site', href: 'https://worldwidegigs.vercel.app' }],
+  },
+  {
+    title: 'ClaimProof',
+    description:
+      'Claim grounding workbench for editors and fact checkers. It tests whether each claim is supported by the source provided, flags invented numbers and missing names, and exports a fingerprinted editor report. Nothing pasted leaves the browser.',
+    proof: 'Live site · 13 tests passing · CI green',
+    repo: 'https://github.com/Sharif899/claimproof',
+    links: [{ label: 'Live site', href: 'https://sharif899.github.io/claimproof/' }],
+  },
+  {
+    title: 'TempTrail',
+    description:
+      'Cold chain evidence workbench for vaccines, medicine and food. It reads temperature logger files, measures time out of range and stability budget, and treats long gaps as unknown, never safe.',
+    proof: 'Live site · 20 tests passing · CI green',
+    repo: 'https://github.com/Sharif899/temptrail',
+    links: [{ label: 'Live site', href: 'https://sharif899.github.io/temptrail/' }],
+  },
+  {
     title: 'evalforgeservice',
     description:
       'Hosted LLM evaluation service. Submit a model with your own key, run scored evaluations in the background, and publish to a public leaderboard with blind human review.',
-    proof: 'Live on Render · 117 tests passing · judge enabled',
+    proof: 'Live on Render · 185 tests passed and 1 skipped · judge enabled · merged external contributors',
     repo: 'https://github.com/Sharif899/evalforgeservice',
     links: [{ label: 'Live site', href: 'https://evalforgeservice.onrender.com' }],
   },
@@ -230,18 +262,18 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'shipgate',
     description:
       'Release readiness gate for Jira. It scores an issue from its evidence, caps the score when a blocker is present, and explains the verdict inside Jira, Confluence and Rovo.',
-    proof: 'Codegeist 2026 submitted · 33 tests passing · live proof 94 Ready and 49 Not ready',
+    proof: 'Codegeist 2026 submitted · 41 tests passing · panel proof 94 Ready · dashboard 74 Caution',
     repo: 'https://github.com/Sharif899/shipgate',
     links: [
       { label: 'Submission', href: 'https://devpost.com/software/shipgate-2t9dpi' },
-      { label: 'Video', href: 'https://youtu.be/NAz2fbqGH9w' },
+      { label: 'Video', href: 'https://youtu.be/NJDvOeCxF_8' },
     ],
   },
   {
     title: 'voicehelpdesk',
     description:
       'Voice help desk in English, Yoruba and Nigerian Pidgin, with cited grounded answers, scam warnings and call scoring.',
-    proof: 'Twilio Voice AI Hackathon submitted · 18 tests passing · live on Render',
+    proof: 'Twilio Voice AI Hackathon submitted · 22 tests passing · live on Render',
     repo: 'https://github.com/Sharif899/voicehelpdesk',
     links: [
       { label: 'Live site', href: 'https://voicehelpdesk.onrender.com' },
@@ -252,7 +284,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'evalscore',
     description:
       'Paid LLM scoring API on Solana. An unpaid call returns 402, payment unlocks the evaluation, and prepaid credits are held by an Anchor program on devnet.',
-    proof: 'Encode Solana Bootcamp Weeks 1 and 2 complete · 10 seller tests and 6 Anchor tests passing',
+    proof: 'Encode Solana Bootcamp Week 4 Real Users complete · 4 of 4 lectures · 100 percent average score',
     repo: 'https://github.com/Sharif899/evalscore',
     links: [],
   },
@@ -260,7 +292,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'safetrade',
     description:
       'Peer to peer Pi marketplace with escrow. Buyer payment is verified server side, release is created by the server, and disputes hold funds until resolved.',
-    proof: '45 tests passing · live site · Pi Next build, production wallet still in Pi review',
+    proof: '48 tests passing · live site · Production Mainnet listing submitted and in review',
     repo: 'https://github.com/Sharif899/safetrade',
     links: [{ label: 'Live site', href: 'https://safetrade-eight.vercel.app/' }],
   },
@@ -268,9 +300,49 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'pioneerdesk',
     description:
       'Pi native help desk with grounded cited answers on KYC, migration, wallet and lockups in English, Yoruba and Nigerian Pidgin, plus scam message spotting.',
-    proof: 'Pi Next submitted · live site · mainnet listing in review',
+    proof: '67 tests passing · Pi Next submitted · live site · Mainnet review',
     repo: 'https://github.com/Sharif899/pioneerdesk',
     links: [{ label: 'Live site', href: 'https://pioneerdesk-phi.vercel.app/' }],
+  },
+]
+
+export interface ContributorProof {
+  repo: string
+  repoHref: string
+  people: { name: string; href: string; work: string }[]
+}
+
+export const contributorProof: ContributorProof[] = [
+  {
+    repo: 'evalforgeservice',
+    repoHref: 'https://github.com/Sharif899/evalforgeservice',
+    people: [
+      { name: 'Ashish Yadav (Ashish5180), SDE Intern at ASOASIS Tech', href: 'https://github.com/Ashish5180', work: 'blind review client example merged with 38 new tests' },
+      { name: 'Rajveer Shekhawat (rajvveer)', href: 'https://github.com/rajvveer', work: 'merged contribution' },
+      { name: 'JELLY (chenxiaokeng666-prog)', href: 'https://github.com/chenxiaokeng666-prog', work: 'merged contribution' },
+    ],
+  },
+  {
+    repo: 'worldwidegigs',
+    repoHref: 'https://github.com/Sharif899/worldwidegigs',
+    people: [
+      { name: 'Mahdere (Mahdere2)', href: 'https://github.com/Mahdere2', work: 'clear filters for empty search, merged after local tests passed' },
+      { name: 'Rajveer Shekhawat (rajvveer)', href: 'https://github.com/rajvveer', work: 'merged contribution' },
+    ],
+  },
+  {
+    repo: 'veilgrade',
+    repoHref: 'https://github.com/Sharif899/veilgrade',
+    people: [
+      { name: 'Divyansh Gupta (Divyanshgupta2580)', href: 'https://github.com/Divyanshgupta2580', work: 'merged contribution' },
+    ],
+  },
+  {
+    repo: 'shipgate',
+    repoHref: 'https://github.com/Sharif899/shipgate',
+    people: [
+      { name: 'Rishi Raj Gupta (Rishi-raj-2128)', href: 'https://github.com/Rishi-raj-2128', work: 'accessible spinner label merged' },
+    ],
   },
 ]
 
@@ -611,12 +683,13 @@ export const tryHackMeProof = {
   title: 'TryHackMe security practice',
   href: 'https://tryhackme.com/p/sherifolabode',
   summary:
-    'Public profile verified 20 Dec 2026. Rank 0x5 Visionary, Top 20 percent, Bronze league, 252 questions answered, capability score 34, 16 rooms completed and First Four badge earned. No path certificate yet.',
+    'Public profile verified 21 Dec 2026. Rank 0x6 Voyager, Top 20 percent, Bronze league, 352 questions answered, capability score 34, 21 rooms completed, First Four and Webbed badges earned. No path certificate yet.',
   facts: [
-    '0x5 Visionary',
+    '0x6 Voyager',
     'Top 20 percent',
-    '252 questions answered',
-    '16 rooms completed',
+    '352 questions answered',
+    '21 rooms completed',
+    'First Four and Webbed badges',
   ],
 }
 

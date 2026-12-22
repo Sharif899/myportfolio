@@ -48,8 +48,9 @@ export default function Hero() {
             <p className="mt-6 max-w-2xl border-l-2 border-pine pl-4 text-base leading-relaxed text-ink-muted">
               I am Senior Prompt Engineer at Kestrel AI Labs, building
               Project Atlas, a multilingual assistant for small businesses
-              across West Africa, and I shipped evalforge, a live evaluation
-              and red teaming platform. Write to me:{' '}
+              across West Africa. I shipped StockVault, WorldwideGigs,
+              ClaimProof, TempTrail and evalforge, with merged external
+              contributors across four open source repositories. Write to me:{' '}
               <a className="text-link" href={`mailto:${siteConfig.email}`}>
                 {siteConfig.email}
               </a>
