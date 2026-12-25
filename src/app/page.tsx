@@ -8,6 +8,7 @@ import Experience from '@/components/sections/Experience'
 import Expertise from '@/components/sections/Expertise'
 import Credentials from '@/components/sections/Credentials'
 import Writing from '@/components/sections/Writing'
+import AiVideoPortfolio from '@/components/sections/AiVideoPortfolio'
 import Contact from '@/components/sections/Contact'
 import Footer from '@/components/layout/Footer'
 
@@ -25,6 +26,7 @@ export default function Home() {
         <Expertise />
         <Credentials />
         <Writing />
+        <AiVideoPortfolio />
         <Contact />
       </main>
       <Footer />
