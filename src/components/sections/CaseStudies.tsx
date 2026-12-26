@@ -1,6 +1,6 @@
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import Reveal from '@/components/ui/Reveal'
-import { flagshipBuilds, caseStudies, moreWork, contributorProof } from '@/lib/data'
+import { flagshipBuilds, caseStudies, moreWork, contributorProof, githubProof } from '@/lib/data'
 
 function SectionHeading({
   number,
@@ -74,6 +74,33 @@ export default function CaseStudies() {
                 </li>
               ))}
             </ul>
+            <h3 className="mt-14 font-display text-2xl font-medium text-ink">
+              GitHub proof
+            </h3>
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
+              The repository speaks first. Real numbers, live links and honest
+              limits, checked 26 Dec 2026.
+            </p>
+            <div className="mt-8 overflow-x-auto border-y border-hairline">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-hairline text-ink">
+                    <th className="py-3 pr-4 font-semibold">Project</th>
+                    <th className="py-3 font-semibold">Proof</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-hairline">
+                  {githubProof.map((row) => (
+                    <tr key={row.project}>
+                      <td className="py-3 pr-4 font-semibold text-ink">
+                        <a href={row.href} className="text-link">{row.project}</a>
+                      </td>
+                      <td className="py-3 text-ink-soft">{row.proof}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <h3 className="mt-14 font-display text-2xl font-medium text-ink">
               Open source contributors
             </h3>

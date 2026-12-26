@@ -230,9 +230,49 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'WorldwideGigs',
     description:
       'Live AI jobs board with verified listings, clear Nigeria eligibility labels and clean apply routes. Listings are checked daily and closed roles are removed.',
-    proof: '228 live listings checked 22 Dec 2026 · 80 Nigeria eligible · 40 worldwide',
+    proof: '250 live listings checked 26 Dec 2026 · 96 Nigeria eligible · 46 worldwide · 108 not confirmed',
     repo: 'https://github.com/Sharif899/worldwidegigs',
     links: [{ label: 'Live site', href: 'https://worldwidegigs.vercel.app' }],
+  },
+  {
+    title: 'PsyLens',
+    description:
+      'VisionPsy prototype for trader photos. A receipt, price board or meter photo becomes checked structured values with image guards, strict schema, scoring and audit export. Local VisionPsy2 inference is planned for the January build week and has not run yet, so no accuracy claim is made.',
+    proof: 'Prototype · 45 tests passing · model inference not run yet · VisionPsy registered',
+    repo: 'https://github.com/Sharif899/PsyLens',
+    links: [],
+  },
+  {
+    title: 'Bytex strategy',
+    description:
+      'Submitted Bytex trading strategy built on real OKX BTC bars with validation and a reproducible backtest. The result is a small sample, stated plainly, not a promise of future returns.',
+    proof: 'Submitted · backtest plus 3.17 percent · 22 closed trades · 50 percent win rate · 1.18 percent drawdown',
+    repo: 'https://github.com/Sharif899/bytex',
+    links: [{ label: 'Submission', href: 'https://dorahacks.io/build/56376' }],
+  },
+  {
+    title: 'Tripo Nostalgic Christmas',
+    description:
+      'Original festive 3D diorama submitted to the Tripo Nostalgic Christmas challenge, a toy train under a decorated tree with presents and a glowing retro console.',
+    proof: 'Submitted and verified in My Entries · ranking by likes and collects',
+    repo: 'https://studio.tripo3d.ai/event/nostalgic-christmas-challenge-1201',
+    links: [{ label: 'Challenge', href: 'https://studio.tripo3d.ai/event/nostalgic-christmas-challenge-1201' }],
+  },
+  {
+    title: 'DeveloperWeek 2027',
+    description:
+      'Registered solo for the DeveloperWeek 2027 online hackathon. Sponsor briefs arrive in January and the build follows the brief, not a guess.',
+    proof: 'Registered · online 25 Jan to 11 Feb 2027 · build not started yet',
+    repo: 'https://github.com/Sharif899',
+    links: [],
+  },
+  {
+    title: 'VisionPsy',
+    description:
+      'Registered solo for VisionPsy with PsyLens as the early prototype. The January submission must be a meaningful improvement with a real model run, tricky cases and a demo video.',
+    proof: 'Registered · submit 11 to 17 Jan 2027 · prototype ready, model run owed',
+    repo: 'https://github.com/Sharif899/PsyLens',
+    links: [],
   },
   {
     title: 'ClaimProof',
@@ -304,6 +344,16 @@ export const flagshipBuilds: FlagshipBuild[] = [
     repo: 'https://github.com/Sharif899/pioneerdesk',
     links: [{ label: 'Live site', href: 'https://pioneerdesk-phi.vercel.app/' }],
   },
+]
+
+export const githubProof = [
+  { project: 'WorldwideGigs', proof: '250 listings · 96 Nigeria eligible', href: 'https://worldwidegigs.vercel.app' },
+  { project: 'StockVault', proof: '22,438 production lines · 307 tests', href: 'https://github.com/Sharif899/stockvault' },
+  { project: 'evalforgeservice', proof: '185 tests passed · 1 skipped', href: 'https://evalforgeservice.onrender.com' },
+  { project: 'PsyLens', proof: '45 tests · model inference not run yet', href: 'https://github.com/Sharif899/PsyLens' },
+  { project: 'ClaimProof', proof: '13 tests', href: 'https://sharif899.github.io/claimproof/' },
+  { project: 'TempTrail', proof: '20 tests', href: 'https://sharif899.github.io/temptrail/' },
+  { project: 'shipgate', proof: '41 tests · Codegeist submitted', href: 'https://github.com/Sharif899/shipgate' },
 ]
 
 export interface ContributorProof {
@@ -683,13 +733,13 @@ export const tryHackMeProof = {
   title: 'TryHackMe security practice',
   href: 'https://tryhackme.com/p/sherifolabode',
   summary:
-    'Public profile verified 21 Dec 2026. Rank 0x6 Voyager, Top 20 percent, Bronze league, 352 questions answered, capability score 34, 21 rooms completed, First Four and Webbed badges earned. No path certificate yet.',
+    'Profile checked 26 Dec 2026. Rank 0x6 Voyager, Top 20 percent, Bronze league, 352 questions answered, capability score 34, 21 rooms completed, First Four, Webbed and Bronze League badges earned. Current streak 0, highest streak 2. No path certificate yet.',
   facts: [
     '0x6 Voyager',
     'Top 20 percent',
     '352 questions answered',
     '21 rooms completed',
-    'First Four and Webbed badges',
+    'First Four, Webbed and Bronze League badges',
   ],
 }
 
