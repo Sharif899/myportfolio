@@ -51,9 +51,13 @@ export default function CaseStudies() {
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                     <div>
                       <p className="text-base font-semibold text-ink">
-                        <a href={item.repo} className="text-link">
-                          {item.title}
-                        </a>
+                        {item.repo ? (
+                          <a href={item.repo} className="text-link">
+                            {item.title}
+                          </a>
+                        ) : (
+                          <span>{item.title} <span className="text-sm font-medium text-pine">Private</span></span>
+                        )}
                         {item.links.map((link) => (
                           <span key={link.href}>
                             {' · '}
@@ -79,7 +83,7 @@ export default function CaseStudies() {
             </h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
               The repository speaks first. Real numbers, live links and honest
-              limits, checked 26 Dec 2026.
+              limits, checked 29 Dec 2026.
             </p>
             <div className="mt-8 overflow-x-auto border-y border-hairline">
               <table className="w-full text-left text-sm">
@@ -105,7 +109,7 @@ export default function CaseStudies() {
               Open source contributors
             </h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
-              Six external contributors have merged work across four repositories.
+              Eight external contributors have merged work across five repositories, including voicehelpdesk and veilgrade merges on 29 Dec 2026.
               Every pull request is reviewed to senior standard, tested, and merged
               only when it is safe and excellent. Real contributors, real merges,
               no fake stars.
@@ -238,9 +242,13 @@ export default function CaseStudies() {
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                     <div>
                       <p className="text-base font-semibold text-ink">
-                        <a href={item.repo} className="text-link">
-                          {item.title}
-                        </a>
+                        {item.repo ? (
+                          <a href={item.repo} className="text-link">
+                            {item.title}
+                          </a>
+                        ) : (
+                          <span>{item.title} <span className="text-sm font-medium text-pine">Private</span></span>
+                        )}
                         {item.live && (
                           <>
                             {' · '}

@@ -219,6 +219,22 @@ export interface FlagshipBuild {
 
 export const flagshipBuilds: FlagshipBuild[] = [
   {
+    title: 'Height Ventures',
+    description:
+      'Full stack frozen food ordering for Osogbo. Next.js storefront, cart and WhatsApp checkout with itemised calculation, Supabase database, owner admin for products, categories, inventory and orders, image upload, row level security on every table, security headers and a security audit with no Critical or High issue unresolved in the checks performed. New active products appear on the frontpage newest first with no new deployment.',
+    proof: 'Live 29 Dec 2026 · Supabase admin · 35 tests at backend phase · security audit complete',
+    repo: 'https://github.com/Sharif899/HeightVentures',
+    links: [{ label: 'Live site', href: 'https://heightventures.vercel.app/' }],
+  },
+  {
+    title: 'LedgerOps',
+    description:
+      'Private flagship built to sell. LedgerOps is a private repository, so there is no public code link here by design. The proof is the measured size, the test suite and CI, with honest limits stated in the private README.',
+    proof: 'Private repository · 57,883 production lines · 599 tests passing · CI green · no public code link',
+    repo: '',
+    links: [],
+  },
+  {
     title: 'StockVault',
     description:
       'Inventory, orders, payments and audit proof for shops, pharmacies, clinics, food stores, warehouses and distributors. Every unit accounted for, with an immutable stock movement ledger and a tamper evident audit chain.',
@@ -230,7 +246,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'WorldwideGigs',
     description:
       'Live AI jobs board with verified listings, clear Nigeria eligibility labels and clean apply routes. Listings are checked daily and closed roles are removed.',
-    proof: '250 live listings checked 26 Dec 2026 · 96 Nigeria eligible · 46 worldwide · 108 not confirmed',
+    proof: '293 live listings checked 29 Dec 2026 · 114 Nigeria eligible · 56 worldwide · 123 not confirmed · 28 tests passing',
     repo: 'https://github.com/Sharif899/worldwidegigs',
     links: [{ label: 'Live site', href: 'https://worldwidegigs.vercel.app' }],
   },
@@ -313,7 +329,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'voicehelpdesk',
     description:
       'Voice help desk in English, Yoruba and Nigerian Pidgin, with cited grounded answers, scam warnings and call scoring.',
-    proof: 'Twilio Voice AI Hackathon submitted · 22 tests passing · live on Render',
+    proof: 'Twilio Voice AI Hackathon submitted · 31 tests passing · merged contributor Hassantech hub · live on Render',
     repo: 'https://github.com/Sharif899/voicehelpdesk',
     links: [
       { label: 'Live site', href: 'https://voicehelpdesk.onrender.com' },
@@ -324,7 +340,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'evalscore',
     description:
       'Paid LLM scoring API on Solana. An unpaid call returns 402, payment unlocks the evaluation, and prepaid credits are held by an Anchor program on devnet.',
-    proof: 'Encode Solana Bootcamp Week 4 Real Users complete · 4 of 4 lectures · 100 percent average score',
+    proof: 'Encode Solana Bootcamp Week 5 complete · 5 of 6 lectures · 100 percent average score · Week 6 unlocked',
     repo: 'https://github.com/Sharif899/evalscore',
     links: [],
   },
@@ -344,10 +360,38 @@ export const flagshipBuilds: FlagshipBuild[] = [
     repo: 'https://github.com/Sharif899/pioneerdesk',
     links: [{ label: 'Live site', href: 'https://pioneerdesk-phi.vercel.app/' }],
   },
+  {
+    title: 'The Last Light in Balogun',
+    description:
+      'Original AI animation film submitted to Flick AI Film Festival. Live film page and YouTube version published, status notice expected 5 Jan 2027. Payout route is not proved yet and is not claimed.',
+    proof: 'Flick submitted 27 Dec 2026 · 40.1 seconds · AI Animation',
+    repo: 'https://flick.art/film/the-last-light-in-balogun-476fad',
+    links: [{ label: 'YouTube', href: 'https://youtu.be/6nRJqDRo4vU' }],
+  },
+  {
+    title: 'Starforge on Meshy',
+    description:
+      'Starforge entry approved on Meshy. The approved version is left untouched, because editing returns it to review. Voting runs 24 Jan to 13 Feb 2027 and winners are expected 5 Mar 2027.',
+    proof: 'Meshy approved 28 Dec 2026 · voting 24 Jan to 13 Feb 2027',
+    repo: 'https://github.com/Sharif899/starforge',
+    links: [{ label: 'Gameplay', href: 'https://youtu.be/DKfLcRbm9rQ' }],
+  },
+  {
+    title: 'Runway AI Festival',
+    description:
+      'Entered for the Runway AI Festival 2027 film track with an original film in preparation. The film is 3 to 10 minutes of AI generated video, judged on composition, narrative, originality and AI techniques. Nothing is submitted yet.',
+    proof: 'Approved to enter 29 Dec 2026 · deadline 5 Apr 2027 · film in preparation, not submitted',
+    repo: 'https://aif.runway.com/terms-film',
+    links: [],
+  },
 ]
 
 export const githubProof = [
-  { project: 'WorldwideGigs', proof: '250 listings · 96 Nigeria eligible', href: 'https://worldwidegigs.vercel.app' },
+  { project: 'Height Ventures', proof: 'Live full stack shop · Supabase admin · security audit', href: 'https://heightventures.vercel.app/' },
+  { project: 'LedgerOps', proof: 'Private repository · 57,883 lines · 599 tests · no public code link', href: 'https://github.com/Sharif899' },
+  { project: 'WorldwideGigs', proof: '293 listings · 114 Nigeria eligible · 28 tests', href: 'https://worldwidegigs.vercel.app' },
+  { project: 'mlevaluationtoolkit', proof: '6,091 lines · 373 tests · CI and Pages live', href: 'https://github.com/Sharif899/mlevaluationtoolkit' },
+  { project: 'Hackathon READMEs', proof: 'veilgrade, starforge, safetrade, worldwidegigs and orbitgrade upgraded 29 Dec 2026', href: 'https://github.com/Sharif899/veilgrade' },
   { project: 'StockVault', proof: '22,438 production lines · 307 tests', href: 'https://github.com/Sharif899/stockvault' },
   { project: 'evalforgeservice', proof: '185 tests passed · 1 skipped', href: 'https://evalforgeservice.onrender.com' },
   { project: 'PsyLens', proof: '45 tests · model inference not run yet', href: 'https://github.com/Sharif899/PsyLens' },
@@ -385,6 +429,14 @@ export const contributorProof: ContributorProof[] = [
     repoHref: 'https://github.com/Sharif899/veilgrade',
     people: [
       { name: 'Divyansh Gupta (Divyanshgupta2580)', href: 'https://github.com/Divyanshgupta2580', work: 'merged contribution' },
+      { name: 'MakaBaka67', href: 'https://github.com/MakaBaka67', work: 'public receipt example and regression test merged in pull request 4, 23 tests passing' },
+    ],
+  },
+  {
+    repo: 'voicehelpdesk',
+    repoHref: 'https://github.com/Sharif899/voicehelpdesk',
+    people: [
+      { name: 'Hassantech hub (Hassantech-hub)', href: 'https://github.com/Hassantech-hub', work: 'pull request 2 merged after review, 31 tests passing verified live' },
     ],
   },
   {
@@ -415,8 +467,8 @@ export const moreWork: MoreWorkItem[] = [
   {
     title: 'mlevaluationtoolkit',
     description:
-      'Precision, recall and F1, confusion analysis, error slices and calibration over saved predictions.',
-    proof: '93 tests · accuracy 0.840 · ECE 0.091 → 0.046 after temperature scaling',
+      'Precision, recall and F1, confusion analysis, error slices and calibration over saved predictions, expanded into a senior evaluation toolkit with live documentation.',
+    proof: '6,091 lines · 373 tests passing · CI and Pages live · accuracy 0.840 · ECE 0.091 to 0.046 after temperature scaling',
     repo: 'https://github.com/Sharif899/mlevaluationtoolkit',
   },
   {

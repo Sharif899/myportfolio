@@ -48,9 +48,10 @@ export default function Hero() {
             <p className="mt-6 max-w-2xl border-l-2 border-pine pl-4 text-base leading-relaxed text-ink-muted">
               I am Senior Prompt Engineer at Kestrel AI Labs, building
               Project Atlas, a multilingual assistant for small businesses
-              across West Africa. I shipped StockVault, WorldwideGigs,
+              across West Africa. I shipped Height Ventures, StockVault, WorldwideGigs,
               ClaimProof, TempTrail and evalforge, with merged external
-              contributors across four open source repositories. Write to me:{' '}
+              contributors across five open source repositories. LedgerOps is
+              private by design, 57,883 lines and 599 tests, with no public code link. Write to me:{' '}
               <a className="text-link" href={`mailto:${siteConfig.email}`}>
                 {siteConfig.email}
               </a>
