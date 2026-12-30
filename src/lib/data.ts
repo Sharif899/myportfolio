@@ -624,17 +624,6 @@ export interface ExperienceRole {
 
 export const experience: ExperienceRole[] = [
   {
-    role: 'Senior Prompt Engineer',
-    org: 'Kestrel AI Labs',
-    meta: 'Remote · Fixed-term contract',
-    dates: 'Dec 2026–Feb 2027',
-    outcomes: [
-      'Project Atlas: a multilingual AI assistant for small businesses across West Africa, in English, Nigerian Pidgin and Yoruba.',
-      'Prompt architecture and evaluation: a 60-case baseline at 30.0% accuracy, two prompt defects fixed and verified with 41 tests passing, and a 500-case evaluation set in progress.',
-      'Behaviour specification and release gates, with native-speaker review for Pidgin and Yoruba.',
-    ],
-  },
-  {
     role: 'AI Trainer & Annotation QA Reviewer',
     org: 'iMerit',
     meta: 'Remote · Freelance',
