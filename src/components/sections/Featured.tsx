@@ -14,6 +14,8 @@ interface FeaturedProject {
   href: string
   linkLabel: string
   visual: Visual
+  image?: string
+  imageAlt?: string
   wash: string
   accent: string
 }
@@ -27,6 +29,8 @@ const projects: FeaturedProject[] = [
     href: 'https://evalforgeservice.onrender.com',
     linkLabel: 'Open EvalForge',
     visual: 'eval',
+    image: '/featured/evalforge.svg',
+    imageAlt: 'EvalForge live dashboard frontpage',
     wash: 'from-emerald-100 via-teal-50 to-amber-50',
     accent: '#1d5c3f',
   },
@@ -38,6 +42,8 @@ const projects: FeaturedProject[] = [
     href: 'https://osogborent.com',
     linkLabel: 'Open OsogboRent',
     visual: 'rent',
+    image: '/featured/osogborent.svg',
+    imageAlt: 'OsogboRent live homepage',
     wash: 'from-amber-100 via-orange-50 to-rose-50',
     accent: '#9a3412',
   },
@@ -49,6 +55,8 @@ const projects: FeaturedProject[] = [
     href: 'https://heightventures.vercel.app/',
     linkLabel: 'Open Height Ventures',
     visual: 'food',
+    image: '/featured/heightventures.svg',
+    imageAlt: 'Height Ventures live shop homepage',
     wash: 'from-lime-100 via-emerald-50 to-cyan-50',
     accent: '#166534',
   },
@@ -60,6 +68,8 @@ const projects: FeaturedProject[] = [
     href: 'https://worldwidegigs.vercel.app',
     linkLabel: 'Open WorldwideGigs',
     visual: 'jobs',
+    image: '/featured/worldwidegigs.svg',
+    imageAlt: 'WorldwideGigs live jobs board homepage',
     wash: 'from-sky-100 via-blue-50 to-violet-50',
     accent: '#1d4ed8',
   },
@@ -71,6 +81,8 @@ const projects: FeaturedProject[] = [
     href: 'https://github.com/Sharif899/stockvault',
     linkLabel: 'Open StockVault',
     visual: 'stock',
+    image: '/featured/stockvault.svg',
+    imageAlt: 'StockVault GitHub repository frontpage',
     wash: 'from-violet-100 via-purple-50 to-pink-50',
     accent: '#6d28d9',
   },
@@ -93,6 +105,8 @@ const projects: FeaturedProject[] = [
     href: 'https://github.com/Sharif899/mlevaluationtoolkit',
     linkLabel: 'Open the toolkit',
     visual: 'ml',
+    image: '/featured/mlevaluationtoolkit.svg',
+    imageAlt: 'mlevaluationtoolkit live Pages frontpage',
     wash: 'from-cyan-100 via-teal-50 to-lime-50',
     accent: '#0f766e',
   },
@@ -104,6 +118,8 @@ const projects: FeaturedProject[] = [
     href: 'https://github.com/Sharif899/ShieldProof',
     linkLabel: 'Open ShieldProof',
     visual: 'shield',
+    image: '/featured/shieldproof.svg',
+    imageAlt: 'ShieldProof live Pages frontpage',
     wash: 'from-rose-100 via-orange-50 to-amber-50',
     accent: '#be123c',
   },
@@ -242,10 +258,28 @@ export default function Featured() {
             viewport={{ once: true, margin: '-40px' }}
             transition={{ delay: Math.min(i, 3) * 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             whileHover={reduce ? undefined : { y: -8 }}
-            className={`relative flex min-h-[600px] w-[86vw] max-w-[440px] shrink-0 snap-center flex-col overflow-hidden rounded-[2rem] bg-gradient-to-br ${project.wash} p-6 shadow-xl shadow-black/5 ring-1 ring-black/5 sm:p-8`}
+            className={`relative flex min-h-[640px] w-[86vw] max-w-[440px] shrink-0 snap-center flex-col overflow-hidden rounded-[2rem] bg-gradient-to-br ${project.wash} p-6 shadow-xl shadow-black/5 ring-1 ring-black/5 sm:p-8`}
           >
-            <div className="relative min-h-[300px]">
-              <VisualArt kind={project.visual} accent={project.accent} />
+            <div className="relative">
+              {project.image ? (
+                <a href={project.href} aria-label={`Open ${project.title} live site`} className="group block overflow-hidden rounded-[1.4rem] bg-white shadow-2xl shadow-black/10 ring-1 ring-black/10">
+                  <span className="flex items-center gap-1.5 border-b border-black/5 bg-white px-4 py-2.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
+                    <span className="ml-3 truncate rounded-full bg-black/[0.04] px-3 py-1 text-[10px] font-semibold text-ink-muted">{project.href.replace('https://', '')}</span>
+                  </span>
+                  <span className="block overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={project.image} alt={project.imageAlt} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.04]" />
+                  </span>
+                </a>
+              ) : (
+                <div className="relative min-h-[300px] overflow-hidden rounded-[1.4rem] bg-white/60 ring-1 ring-black/5">
+                  <VisualArt kind={project.visual} accent={project.accent} />
+                  <p className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-4 py-1.5 text-[11px] font-bold text-white">Private build · no public frontpage</p>
+                </div>
+              )}
             </div>
             <p className="mt-2 w-fit rounded-full bg-white/80 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-ink shadow-sm backdrop-blur">
               {project.tag}
