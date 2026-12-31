@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 
 type Visual = 'eval' | 'rent' | 'food' | 'jobs' | 'stock' | 'ledger' | 'ml' | 'shield'
 
@@ -216,7 +216,7 @@ function VisualArt({ kind, accent }: { kind: Visual; accent: string }) {
 }
 
 
-function FeaturedCard({ project, index, active, reduce }: { project: FeaturedProject; index: number; active: boolean; reduce: boolean | null }) {
+function FeaturedCard({ project, index, active, reduce, duplicate = false }: { project: FeaturedProject; index: number; active: boolean; reduce: boolean | null; duplicate?: boolean }) {
   const pointerX = useMotionValue(0.5)
   const pointerY = useMotionValue(0.5)
   const rotateX = useSpring(useTransform(pointerY, [0, 1], [5, -5]), { stiffness: 180, damping: 22 })
@@ -238,8 +238,9 @@ function FeaturedCard({ project, index, active, reduce }: { project: FeaturedPro
       transition={{ delay: Math.min(index, 3) * 0.08, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       onPointerMove={tilt}
       onPointerLeave={resetTilt}
-      className="group/card w-[86vw] max-w-[440px] shrink-0 snap-center [perspective:1200px]"
-      aria-current={active ? 'true' : undefined}
+      className="group/card w-[86vw] max-w-[440px] shrink-0 [perspective:1200px]"
+      aria-current={active && !duplicate ? 'true' : undefined}
+      aria-hidden={duplicate || undefined}
     >
       <motion.div
         animate={reduce ? undefined : { scale: active ? 1 : 0.955, opacity: active ? 1 : 0.72, y: active ? -6 : 0 }}
@@ -257,7 +258,7 @@ function FeaturedCard({ project, index, active, reduce }: { project: FeaturedPro
         />
         <div className="relative" style={{ transform: 'translateZ(34px)' }}>
           {project.image ? (
-            <a href={project.href} aria-label={`Open ${project.title} live site`} className="group block overflow-hidden rounded-[1.4rem] bg-white shadow-2xl shadow-black/10 ring-1 ring-black/10">
+            <a href={project.href} tabIndex={duplicate ? -1 : undefined} aria-label={`Open ${project.title} live site`} className="group block overflow-hidden rounded-[1.4rem] bg-white shadow-2xl shadow-black/10 ring-1 ring-black/10">
               <span className="flex items-center gap-1.5 border-b border-black/5 bg-white px-4 py-2.5" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
@@ -291,7 +292,7 @@ function FeaturedCard({ project, index, active, reduce }: { project: FeaturedPro
           <span className={`h-2 w-2 rounded-full ${active && !reduce ? 'animate-ping' : ''}`} style={{ background: project.accent }} aria-hidden="true" />
           {project.proof}
         </p>
-        <a href={project.href} className="group/cta mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white no-underline shadow-lg transition duration-300 hover:bg-pine" style={{ marginTop: 'auto' }}>
+        <a href={project.href} tabIndex={duplicate ? -1 : undefined} className="group/cta mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white no-underline shadow-lg transition duration-300 hover:bg-pine" style={{ marginTop: 'auto' }}>
           {project.linkLabel}
           <ArrowUpRight size={16} aria-hidden="true" className="transition duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
         </a>
@@ -302,12 +303,9 @@ function FeaturedCard({ project, index, active, reduce }: { project: FeaturedPro
 
 export default function Featured() {
   const trackRef = useRef<HTMLDivElement>(null)
-  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const touchingRef = useRef(false)
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
   const reduce = useReducedMotion()
-  const { scrollXProgress } = useScroll({ container: trackRef })
-  const progress = useSpring(scrollXProgress, { stiffness: 90, damping: 24 })
 
   const goTo = useCallback((index: number) => {
     const track = trackRef.current
@@ -318,24 +316,31 @@ export default function Featured() {
 
   const move = (dir: number) => goTo((active + dir + projects.length) % projects.length)
 
-  const hold = useCallback(() => {
-    setPaused(true)
-    if (resumeTimer.current) clearTimeout(resumeTimer.current)
-  }, [])
-  const release = useCallback((delay = 0) => {
-    if (resumeTimer.current) clearTimeout(resumeTimer.current)
-    resumeTimer.current = setTimeout(() => setPaused(false), delay)
-  }, [])
-
+  // The cards themselves drift continuously, including on mobile. The list is
+  // rendered twice so the track can wrap seamlessly; motion only yields while
+  // a finger is actively dragging, then resumes the moment it lifts.
   useEffect(() => {
-    if (reduce || paused) return
-    const timer = setInterval(() => {
-      if (!document.hidden) goTo((active + 1) % projects.length)
-    }, 4500)
-    return () => clearInterval(timer)
-  }, [active, goTo, paused, reduce])
-
-  useEffect(() => () => { if (resumeTimer.current) clearTimeout(resumeTimer.current) }, [])
+    if (reduce) return
+    let raf = 0
+    let last = performance.now()
+    const step = (now: number) => {
+      const track = trackRef.current
+      const dt = Math.min(now - last, 50)
+      last = now
+      if (track && !touchingRef.current && !document.hidden) {
+        track.scrollLeft += dt * 0.045
+        const first = track.children[0] as HTMLElement | undefined
+        const duplicate = track.children[projects.length] as HTMLElement | undefined
+        if (first && duplicate) {
+          const cycle = duplicate.offsetLeft - first.offsetLeft
+          if (cycle > 0 && track.scrollLeft >= cycle) track.scrollLeft -= cycle
+        }
+      }
+      raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [reduce])
 
   const onScroll = () => {
     const track = trackRef.current
@@ -348,7 +353,8 @@ export default function Featured() {
       const d = Math.abs(el.offsetLeft + el.clientWidth / 2 - centre)
       if (d < distance) { distance = d; nearest = i }
     })
-    setActive((current) => (current === nearest ? current : nearest))
+    const wrapped = nearest % projects.length
+    setActive((current) => (current === wrapped ? current : wrapped))
   }
 
   return (
@@ -378,24 +384,22 @@ export default function Featured() {
       <div
         ref={trackRef}
         onScroll={onScroll}
-        onPointerEnter={hold}
-        onPointerLeave={() => release(600)}
-        onFocus={hold}
-        onBlur={() => release(600)}
-        onTouchStart={hold}
-        onTouchEnd={() => release(8000)}
-        className="featured-track mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-3 md:px-[max(2rem,calc((100vw-72rem)/2+2rem))]"
+        onPointerDown={() => { touchingRef.current = true }}
+        onPointerUp={() => { touchingRef.current = false }}
+        onPointerCancel={() => { touchingRef.current = false }}
+        onPointerLeave={() => { touchingRef.current = false }}
+        className="featured-track mt-10 flex gap-5 overflow-x-auto px-5 pb-6 pt-3 md:px-[max(2rem,calc((100vw-72rem)/2+2rem))]"
         aria-label="Featured projects carousel"
         aria-roledescription="carousel"
       >
-        {projects.map((project, i) => (
-          <FeaturedCard key={project.title} project={project} index={i} active={i === active} reduce={reduce} />
+        {[...projects, ...projects].map((project, i) => (
+          <FeaturedCard key={`${project.title}-${i}`} project={project} index={i % projects.length} active={i % projects.length === active} reduce={reduce} duplicate={i >= projects.length} />
         ))}
       </div>
 
       <div className="mx-auto mt-6 max-w-6xl px-5 md:px-8" aria-hidden="true">
         <div className="h-1 overflow-hidden rounded-full bg-hairline">
-          <motion.div className="h-full origin-left rounded-full bg-pine" style={{ scaleX: progress }} />
+          <motion.div className="h-full origin-left rounded-full bg-pine" animate={{ scaleX: (active + 1) / projects.length }} transition={{ type: 'spring', stiffness: 90, damping: 24 }} />
         </div>
       </div>
       <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 md:px-8">
@@ -407,7 +411,7 @@ export default function Featured() {
               role="tab"
               aria-selected={i === active}
               aria-label={`Show ${project.title}`}
-              onClick={() => { hold(); goTo(i); release(8000) }}
+              onClick={() => goTo(i)}
               className="grid h-8 place-items-center rounded-full px-1"
             >
               <motion.span
@@ -420,7 +424,7 @@ export default function Featured() {
           ))}
         </div>
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink-muted" aria-live="polite">
-          {projects[active].title} · {active + 1} of {projects.length}{reduce ? '' : paused ? ' · paused' : ' · moving'}
+          {projects[active].title} · {active + 1} of {projects.length}{reduce ? '' : ' · moving'}
         </p>
       </div>
     </section>
