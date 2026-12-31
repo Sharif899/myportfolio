@@ -20,9 +20,10 @@ export default function Credentials() {
               Why the PhD matters
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
-              The degrees are not decoration. My PhD thesis was about data
-              quality and annotation consistency. The tools on this page are
-              that research, written as software.
+              The degrees are not decoration. My PhD dissertation was on
+              machine learning classification, with a contribution on feature
+              selection for classification. The tools on this page apply that
+              research discipline to evaluation software.
             </p>
           </div>
         </Reveal>

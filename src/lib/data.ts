@@ -751,19 +751,20 @@ export const education = [
   {
     degree: 'PhD, Data Science',
     school: 'Obafemi Awolowo University',
-    year: '2019',
-    detail: 'Thesis on data quality and annotation consistency.',
+    year: '2023–2025',
+    detail:
+      'Dissertation on machine learning classification, with a contribution on feature selection for classification.',
   },
   {
     degree: 'MSc, Data Science and Artificial Intelligence',
     school: 'Ladoke Akintola University of Technology',
-    year: '2015',
+    year: '2014–2016',
     detail: '',
   },
   {
     degree: 'BSc, Computer Science',
     school: 'Obafemi Awolowo University',
-    year: '2011',
+    year: '2006–2011',
     detail: '',
   },
 ]

@@ -47,7 +47,7 @@ export default function Hero() {
             Seven years scoring large language models, auditing the people who label their data, and building live products for small businesses across West Africa.
           </motion.p>
           <motion.p {...rise(0.24)} className="mt-5 max-w-2xl border-l-2 border-pine pl-4 text-base leading-relaxed text-ink-muted">
-            PhD, Data Science · iMerit since 2019 · Databricks since 2020 · 12,000+ responses scored at 99 percent quality
+            PhD, Data Science · iMerit since 2019 · Databricks since Jul 2020 · 12,000+ responses scored at 99 percent quality
           </motion.p>
           <motion.div {...rise(0.32)} className="mt-9 flex flex-wrap gap-3">
             <a href="#featured" className="btn-primary rounded-full px-7 py-3.5 shadow-lg shadow-emerald-900/10">
