@@ -219,6 +219,22 @@ export interface FlagshipBuild {
 
 export const flagshipBuilds: FlagshipBuild[] = [
   {
+    title: 'EvalForge',
+    description:
+      'Hosted LLM evaluation service with private runs, blind human review, release gates and branded reports. English, Yoruba and Nigerian Pidgin tasks sit inside one honest catalogue, with wider fluent validation still outstanding and stated plainly.',
+    proof: '300 live tasks · 9 suites · 309 tests in repository · billing disabled',
+    repo: 'https://github.com/Sharif899/evalforgeservice',
+    links: [{ label: 'Live site', href: 'https://evalforgeservice.onrender.com' }],
+  },
+  {
+    title: 'OsogboRent',
+    description:
+      'Live homes and shops platform for Osogbo with search by area, type and price, a request board and agent tools. Real listings, real local demand and a product built for the city it serves.',
+    proof: 'Live at osogborent.com · 15 properties checked 28 Dec 2026',
+    repo: 'https://github.com/Sharif899/houseplug',
+    links: [{ label: 'Live site', href: 'https://osogborent.com' }],
+  },
+  {
     title: 'Height Ventures',
     description:
       'Full stack frozen food ordering for Osogbo. Next.js storefront, cart and WhatsApp checkout with itemised calculation, Supabase database, owner admin for products, categories, inventory and orders, image upload, row level security on every table, security headers and a security audit with no Critical or High issue unresolved in the checks performed. New active products appear on the frontpage newest first with no new deployment.',
@@ -246,7 +262,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'WorldwideGigs',
     description:
       'Live AI jobs board with verified listings, clear Nigeria eligibility labels and clean apply routes. Listings are checked daily and closed roles are removed.',
-    proof: '293 live listings checked 29 Dec 2026 · 114 Nigeria eligible · 56 worldwide · 123 not confirmed · 28 tests passing',
+    proof: '315 live listings checked 30 Dec 2026 · 121 Nigeria eligible · 60 worldwide · 134 not confirmed · 28 tests passing',
     repo: 'https://github.com/Sharif899/worldwidegigs',
     links: [{ label: 'Live site', href: 'https://worldwidegigs.vercel.app' }],
   },
@@ -310,7 +326,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'evalforgeservice',
     description:
       'Hosted LLM evaluation service. Submit a model with your own key, run scored evaluations in the background, and publish to a public leaderboard with blind human review.',
-    proof: 'Live on Render · 185 tests passed and 1 skipped · judge enabled · merged external contributors',
+    proof: 'Live on Render · 300 live tasks · 9 suites · 309 tests in repository · judge enabled · billing disabled',
     repo: 'https://github.com/Sharif899/evalforgeservice',
     links: [{ label: 'Live site', href: 'https://evalforgeservice.onrender.com' }],
   },
@@ -340,7 +356,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'evalscore',
     description:
       'Paid LLM scoring API on Solana. An unpaid call returns 402, payment unlocks the evaluation, and prepaid credits are held by an Anchor program on devnet.',
-    proof: 'Encode Solana Bootcamp Week 5 complete · 5 of 6 lectures · 100 percent average score · Week 6 unlocked',
+    proof: 'Encode Solana Bootcamp Week 6 complete · 6 of 6 lectures · 100 percent',
     repo: 'https://github.com/Sharif899/evalscore',
     links: [],
   },
@@ -389,11 +405,11 @@ export const flagshipBuilds: FlagshipBuild[] = [
 export const githubProof = [
   { project: 'Height Ventures', proof: 'Live full stack shop · Supabase admin · security audit', href: 'https://heightventures.vercel.app/' },
   { project: 'LedgerOps', proof: 'Private repository · 57,883 lines · 599 tests · no public code link', href: 'https://github.com/Sharif899' },
-  { project: 'WorldwideGigs', proof: '293 listings · 114 Nigeria eligible · 28 tests', href: 'https://worldwidegigs.vercel.app' },
+  { project: 'WorldwideGigs', proof: '315 listings · 121 Nigeria eligible · 28 tests', href: 'https://worldwidegigs.vercel.app' },
   { project: 'mlevaluationtoolkit', proof: '6,091 lines · 373 tests · CI and Pages live', href: 'https://github.com/Sharif899/mlevaluationtoolkit' },
   { project: 'Hackathon READMEs', proof: 'veilgrade, starforge, safetrade, worldwidegigs and orbitgrade upgraded 29 Dec 2026', href: 'https://github.com/Sharif899/veilgrade' },
   { project: 'StockVault', proof: '22,438 production lines · 307 tests', href: 'https://github.com/Sharif899/stockvault' },
-  { project: 'evalforgeservice', proof: '185 tests passed · 1 skipped', href: 'https://evalforgeservice.onrender.com' },
+  { project: 'evalforgeservice', proof: '300 live tasks · 9 suites · 309 tests in repository', href: 'https://evalforgeservice.onrender.com' },
   { project: 'PsyLens', proof: '45 tests · model inference not run yet', href: 'https://github.com/Sharif899/PsyLens' },
   { project: 'ClaimProof', proof: '13 tests', href: 'https://sharif899.github.io/claimproof/' },
   { project: 'TempTrail', proof: '20 tests', href: 'https://sharif899.github.io/temptrail/' },
@@ -774,7 +790,7 @@ export const tryHackMeProof = {
   title: 'TryHackMe security practice',
   href: 'https://tryhackme.com/p/sherifolabode',
   summary:
-    'Profile checked 26 Dec 2026. Rank 0x6 Voyager, Top 20 percent, Bronze league, 352 questions answered, capability score 34, 21 rooms completed, First Four, Webbed and Bronze League badges earned. Current streak 0, highest streak 2. No path certificate yet.',
+    'Profile checked 24 Dec 2026. Rank 0x6 Voyager, Top 20 percent, Bronze league, 352 questions answered, capability score 34, 21 rooms completed, First Four, Webbed and Bronze League badges earned. Current streak 0, highest streak 2. No path certificate yet.',
   facts: [
     '0x6 Voyager',
     'Top 20 percent',

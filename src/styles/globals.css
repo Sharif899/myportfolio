@@ -109,3 +109,45 @@
     }
   }
 }
+
+@layer utilities {
+  .featured-track {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .featured-track::-webkit-scrollbar {
+    display: none;
+  }
+  .marquee {
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { animation: none; }
+  }
+}
+
+@layer utilities {
+  .bar-grow {
+    transform-origin: bottom;
+    animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes barGrow {
+    from { transform: scaleY(0.15); }
+    to { transform: scaleY(1); }
+  }
+  .bar-slide {
+    transform-origin: left;
+    animation: barSlide 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes barSlide {
+    from { transform: scaleX(0.1); }
+    to { transform: scaleX(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-grow, .bar-slide { animation: none; }
+  }
+}
