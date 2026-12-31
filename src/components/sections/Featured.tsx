@@ -1,8 +1,8 @@
 'use client'
 
-import { useRef } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 
 type Visual = 'eval' | 'rent' | 'food' | 'jobs' | 'stock' | 'ledger' | 'ml' | 'shield'
 
@@ -215,14 +215,140 @@ function VisualArt({ kind, accent }: { kind: Visual; accent: string }) {
   )
 }
 
+
+function FeaturedCard({ project, index, active, reduce }: { project: FeaturedProject; index: number; active: boolean; reduce: boolean | null }) {
+  const pointerX = useMotionValue(0.5)
+  const pointerY = useMotionValue(0.5)
+  const rotateX = useSpring(useTransform(pointerY, [0, 1], [5, -5]), { stiffness: 180, damping: 22 })
+  const rotateY = useSpring(useTransform(pointerX, [0, 1], [-7, 7]), { stiffness: 180, damping: 22 })
+
+  const tilt = (event: PointerEvent<HTMLElement>) => {
+    if (reduce || event.pointerType !== 'mouse') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    pointerX.set((event.clientX - rect.left) / rect.width)
+    pointerY.set((event.clientY - rect.top) / rect.height)
+  }
+  const resetTilt = () => { pointerX.set(0.5); pointerY.set(0.5) }
+
+  return (
+    <motion.article
+      initial={reduce ? false : { y: 44, rotate: index % 2 ? 1.2 : -1.2 }}
+      whileInView={{ y: 0, rotate: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ delay: Math.min(index, 3) * 0.08, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      onPointerMove={tilt}
+      onPointerLeave={resetTilt}
+      className="group/card w-[86vw] max-w-[440px] shrink-0 snap-center [perspective:1200px]"
+      aria-current={active ? 'true' : undefined}
+    >
+      <motion.div
+        animate={reduce ? undefined : { scale: active ? 1 : 0.955, opacity: active ? 1 : 0.72, y: active ? -6 : 0 }}
+        whileHover={reduce ? undefined : { y: -12 }}
+        transition={{ type: 'spring', stiffness: 170, damping: 24 }}
+        style={reduce ? undefined : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        className={`relative flex min-h-[640px] flex-col overflow-hidden rounded-[2rem] bg-gradient-to-br ${project.wash} p-6 shadow-xl shadow-black/5 ring-1 ring-black/5 sm:p-8 ${active ? 'shadow-2xl shadow-black/15 ring-black/10' : ''}`}
+      >
+        <motion.span
+          aria-hidden="true"
+          animate={reduce ? undefined : { x: [0, 34, 0], y: [0, -22, 0], scale: [1, 1.18, 1] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: index * 0.6 }}
+          className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-25 blur-2xl"
+          style={{ background: project.accent }}
+        />
+        <div className="relative" style={{ transform: 'translateZ(34px)' }}>
+          {project.image ? (
+            <a href={project.href} aria-label={`Open ${project.title} live site`} className="group block overflow-hidden rounded-[1.4rem] bg-white shadow-2xl shadow-black/10 ring-1 ring-black/10">
+              <span className="flex items-center gap-1.5 border-b border-black/5 bg-white px-4 py-2.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
+                <span className="ml-3 truncate rounded-full bg-black/[0.04] px-3 py-1 text-[10px] font-semibold text-ink-muted">{project.href.replace('https://', '')}</span>
+                <span className={`ml-auto h-2 w-2 shrink-0 rounded-full ${active ? 'animate-pulse' : ''}`} style={{ background: project.accent }} />
+              </span>
+              <span className="relative block overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={project.image} alt={project.imageAlt} loading="lazy" className={`featured-frontpage aspect-[16/10] w-full object-cover ${active && !reduce ? 'is-active' : ''}`} />
+                <span aria-hidden="true" className="featured-shine pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent" />
+              </span>
+            </a>
+          ) : (
+            <div className="relative min-h-[300px] overflow-hidden rounded-[1.4rem] bg-white/60 ring-1 ring-black/5">
+              <VisualArt kind={project.visual} accent={project.accent} />
+              <p className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-4 py-1.5 text-[11px] font-bold text-white">Private build · no public frontpage</p>
+            </div>
+          )}
+        </div>
+        <motion.p
+          animate={reduce ? undefined : { y: [0, -4, 0] }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut', delay: index * 0.35 }}
+          className="mt-5 w-fit rounded-full bg-white/80 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-ink shadow-sm backdrop-blur"
+        >
+          {project.tag}
+        </motion.p>
+        <h3 className="mt-4 font-display text-4xl font-medium italic leading-[1.02] text-ink sm:text-5xl">{project.title}</h3>
+        <p className="mt-3 text-base leading-relaxed text-ink-soft">{project.body}</p>
+        <p className="mt-4 flex items-center gap-2 text-sm font-bold" style={{ color: project.accent }}>
+          <span className={`h-2 w-2 rounded-full ${active && !reduce ? 'animate-ping' : ''}`} style={{ background: project.accent }} aria-hidden="true" />
+          {project.proof}
+        </p>
+        <a href={project.href} className="group/cta mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white no-underline shadow-lg transition duration-300 hover:bg-pine" style={{ marginTop: 'auto' }}>
+          {project.linkLabel}
+          <ArrowUpRight size={16} aria-hidden="true" className="transition duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
+        </a>
+      </motion.div>
+    </motion.article>
+  )
+}
+
 export default function Featured() {
   const trackRef = useRef<HTMLDivElement>(null)
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
   const reduce = useReducedMotion()
   const { scrollXProgress } = useScroll({ container: trackRef })
   const progress = useSpring(scrollXProgress, { stiffness: 90, damping: 24 })
 
-  const move = (dir: number) => {
-    trackRef.current?.scrollBy({ left: dir * 460, behavior: reduce ? 'auto' : 'smooth' })
+  const goTo = useCallback((index: number) => {
+    const track = trackRef.current
+    const card = track?.children[index] as HTMLElement | undefined
+    if (!track || !card) return
+    track.scrollTo({ left: card.offsetLeft - (track.clientWidth - card.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' })
+  }, [reduce])
+
+  const move = (dir: number) => goTo((active + dir + projects.length) % projects.length)
+
+  const hold = useCallback(() => {
+    setPaused(true)
+    if (resumeTimer.current) clearTimeout(resumeTimer.current)
+  }, [])
+  const release = useCallback((delay = 0) => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current)
+    resumeTimer.current = setTimeout(() => setPaused(false), delay)
+  }, [])
+
+  useEffect(() => {
+    if (reduce || paused) return
+    const timer = setInterval(() => {
+      if (!document.hidden) goTo((active + 1) % projects.length)
+    }, 4500)
+    return () => clearInterval(timer)
+  }, [active, goTo, paused, reduce])
+
+  useEffect(() => () => { if (resumeTimer.current) clearTimeout(resumeTimer.current) }, [])
+
+  const onScroll = () => {
+    const track = trackRef.current
+    if (!track) return
+    const centre = track.scrollLeft + track.clientWidth / 2
+    let nearest = 0
+    let distance = Infinity
+    Array.from(track.children).forEach((child, i) => {
+      const el = child as HTMLElement
+      const d = Math.abs(el.offsetLeft + el.clientWidth / 2 - centre)
+      if (d < distance) { distance = d; nearest = i }
+    })
+    setActive((current) => (current === nearest ? current : nearest))
   }
 
   return (
@@ -239,61 +365,31 @@ export default function Featured() {
             </p>
           </div>
           <div className="flex gap-2">
-            <button type="button" onClick={() => move(-1)} aria-label="Previous featured project" className="grid h-12 w-12 place-items-center rounded-full border border-hairline bg-white text-ink shadow-sm transition hover:border-pine hover:text-pine">
+            <motion.button type="button" whileHover={reduce ? undefined : { scale: 1.08, rotate: -4 }} whileTap={reduce ? undefined : { scale: 0.92 }} onClick={() => move(-1)} aria-label="Previous featured project" className="grid h-12 w-12 place-items-center rounded-full border border-hairline bg-white text-ink shadow-sm transition hover:border-pine hover:text-pine">
               <ArrowLeft size={19} aria-hidden="true" />
-            </button>
-            <button type="button" onClick={() => move(1)} aria-label="Next featured project" className="grid h-12 w-12 place-items-center rounded-full border border-hairline bg-white text-ink shadow-sm transition hover:border-pine hover:text-pine">
+            </motion.button>
+            <motion.button type="button" whileHover={reduce ? undefined : { scale: 1.08, rotate: 4 }} whileTap={reduce ? undefined : { scale: 0.92 }} onClick={() => move(1)} aria-label="Next featured project" className="grid h-12 w-12 place-items-center rounded-full border border-hairline bg-white text-ink shadow-sm transition hover:border-pine hover:text-pine">
               <ArrowRight size={19} aria-hidden="true" />
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>
 
-      <div ref={trackRef} className="featured-track mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:px-[max(2rem,calc((100vw-72rem)/2+2rem))]" aria-label="Featured projects">
+      <div
+        ref={trackRef}
+        onScroll={onScroll}
+        onPointerEnter={hold}
+        onPointerLeave={() => release(600)}
+        onFocus={hold}
+        onBlur={() => release(600)}
+        onTouchStart={hold}
+        onTouchEnd={() => release(8000)}
+        className="featured-track mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-3 md:px-[max(2rem,calc((100vw-72rem)/2+2rem))]"
+        aria-label="Featured projects carousel"
+        aria-roledescription="carousel"
+      >
         {projects.map((project, i) => (
-          <motion.article
-            key={project.title}
-            initial={reduce ? false : { y: 36 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ delay: Math.min(i, 3) * 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={reduce ? undefined : { y: -8 }}
-            className={`relative flex min-h-[640px] w-[86vw] max-w-[440px] shrink-0 snap-center flex-col overflow-hidden rounded-[2rem] bg-gradient-to-br ${project.wash} p-6 shadow-xl shadow-black/5 ring-1 ring-black/5 sm:p-8`}
-          >
-            <div className="relative">
-              {project.image ? (
-                <a href={project.href} aria-label={`Open ${project.title} live site`} className="group block overflow-hidden rounded-[1.4rem] bg-white shadow-2xl shadow-black/10 ring-1 ring-black/10">
-                  <span className="flex items-center gap-1.5 border-b border-black/5 bg-white px-4 py-2.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-                    <span className="ml-3 truncate rounded-full bg-black/[0.04] px-3 py-1 text-[10px] font-semibold text-ink-muted">{project.href.replace('https://', '')}</span>
-                  </span>
-                  <span className="block overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={project.image} alt={project.imageAlt} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.04]" />
-                  </span>
-                </a>
-              ) : (
-                <div className="relative min-h-[300px] overflow-hidden rounded-[1.4rem] bg-white/60 ring-1 ring-black/5">
-                  <VisualArt kind={project.visual} accent={project.accent} />
-                  <p className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-4 py-1.5 text-[11px] font-bold text-white">Private build · no public frontpage</p>
-                </div>
-              )}
-            </div>
-            <p className="mt-2 w-fit rounded-full bg-white/80 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-ink shadow-sm backdrop-blur">
-              {project.tag}
-            </p>
-            <h3 className="mt-4 font-display text-4xl font-medium italic leading-[1.02] text-ink sm:text-5xl">
-              {project.title}
-            </h3>
-            <p className="mt-3 text-base leading-relaxed text-ink-soft">{project.body}</p>
-            <p className="mt-4 text-sm font-bold" style={{ color: project.accent }}>{project.proof}</p>
-            <a href={project.href} className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-ink px-5 py-3 pt-3 text-sm font-bold text-white no-underline shadow-lg transition hover:bg-pine" style={{ marginTop: 'auto' }}>
-              {project.linkLabel}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </motion.article>
+          <FeaturedCard key={project.title} project={project} index={i} active={i === active} reduce={reduce} />
         ))}
       </div>
 
@@ -301,6 +397,31 @@ export default function Featured() {
         <div className="h-1 overflow-hidden rounded-full bg-hairline">
           <motion.div className="h-full origin-left rounded-full bg-pine" style={{ scaleX: progress }} />
         </div>
+      </div>
+      <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 md:px-8">
+        <div className="flex items-center gap-2" role="tablist" aria-label="Choose featured project">
+          {projects.map((project, i) => (
+            <button
+              key={project.title}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              aria-label={`Show ${project.title}`}
+              onClick={() => { hold(); goTo(i); release(8000) }}
+              className="grid h-8 place-items-center rounded-full px-1"
+            >
+              <motion.span
+                animate={{ width: i === active ? 34 : 9, opacity: i === active ? 1 : 0.35 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+                className="block h-2.5 rounded-full"
+                style={{ background: project.accent }}
+              />
+            </button>
+          ))}
+        </div>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink-muted" aria-live="polite">
+          {projects[active].title} · {active + 1} of {projects.length}{reduce ? '' : paused ? ' · paused' : ' · moving'}
+        </p>
       </div>
     </section>
   )

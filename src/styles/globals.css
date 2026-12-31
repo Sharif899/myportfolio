@@ -151,3 +151,47 @@
     .bar-grow, .bar-slide { animation: none; }
   }
 }
+
+@layer utilities {
+  /* Live frontpage motion: the active screenshot slowly pans like a site tour. */
+  .featured-frontpage {
+    object-position: center top;
+    transform: scale(1.03);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, object-position;
+  }
+  .featured-frontpage.is-active {
+    animation: frontpagePan 10s ease-in-out infinite alternate;
+  }
+  .group:hover .featured-frontpage,
+  .group:focus-visible .featured-frontpage {
+    animation: frontpagePan 5s ease-in-out infinite alternate;
+  }
+  @keyframes frontpagePan {
+    from { object-position: center top; transform: scale(1.03) translateY(0); }
+    to { object-position: center bottom; transform: scale(1.13) translateY(-1.5%); }
+  }
+  .featured-shine {
+    left: -45%;
+    transform: skewX(-18deg);
+  }
+  .is-active + .featured-shine,
+  .group:hover .featured-shine {
+    animation: frontpageShine 3.8s ease-in-out infinite;
+  }
+  @keyframes frontpageShine {
+    0%, 55% { left: -45%; opacity: 0; }
+    70% { opacity: 1; }
+    100% { left: 125%; opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .featured-frontpage,
+    .featured-frontpage.is-active,
+    .group:hover .featured-frontpage,
+    .featured-shine {
+      animation: none;
+      transform: none;
+      transition: none;
+    }
+  }
+}
