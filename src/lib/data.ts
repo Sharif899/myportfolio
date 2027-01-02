@@ -173,7 +173,7 @@ export const caseStudies: CaseStudy[] = [
       'A private repository by design, so there is no public code link here. The proof is the measured size, the deep test suite and CI, with limits stated in the private README: operating history is new, live Postgres is not verified, backups are unencrypted and no external penetration test has run yet.',
     outcome:
       '57,883 production lines and 599 tests passing with CI green. Private build, included here because the scale is real, and labelled private so nobody mistakes it for open source.',
-    evidence: ['57,883 production lines', '599 tests passing · CI green', 'Private build · no public code link'],
+    evidence: ['57,883 production lines', '599 tests passing · CI green', 'Honest limits stated plainly'],
     stack: ['Private repository', 'Security testing', 'CI'],
     repo: '',
     year: '2026',
