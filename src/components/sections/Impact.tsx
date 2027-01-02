@@ -5,7 +5,7 @@ import { motion, useInView, useReducedMotion } from 'motion/react'
 
 const stats = [
   { value: 300, suffix: '', label: 'live EvalForge tasks across 9 suites' },
-  { value: 315, suffix: '', label: 'live WorldwideGigs listings checked' },
+  { value: 339, suffix: '', label: 'live WorldwideGigs listings checked' },
   { value: 57883, suffix: '', label: 'LedgerOps production lines, private by design' },
   { value: 12000, suffix: '+', label: 'responses scored at 99 percent quality' },
 ]

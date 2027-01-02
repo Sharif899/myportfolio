@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 
-type Visual = 'eval' | 'rent' | 'food' | 'jobs' | 'stock' | 'ledger' | 'ml' | 'shield'
+type Visual = 'eval' | 'rent' | 'food' | 'jobs' | 'stock' | 'ledger' | 'ml' | 'shield' | 'warning' | 'trace'
 
 interface FeaturedProject {
   title: string
@@ -25,7 +25,7 @@ const projects: FeaturedProject[] = [
     title: 'EvalForge',
     tag: 'Featured · Live product',
     body: 'LLM evaluation with private runs, blind review, release gates and reports a team can defend.',
-    proof: '300 live tasks · 9 suites · 309 tests',
+    proof: '300 live tasks · 500 merged · 309 tests',
     href: 'https://evalforgeservice.onrender.com',
     linkLabel: 'Open EvalForge',
     visual: 'eval',
@@ -33,6 +33,32 @@ const projects: FeaturedProject[] = [
     imageAlt: 'EvalForge live dashboard frontpage',
     wash: 'from-emerald-100 via-teal-50 to-amber-50',
     accent: '#1d5c3f',
+  },
+  {
+    title: 'WarningProof',
+    tag: 'Featured · Live Gemini product',
+    body: 'Checks a translated safety warning still warns, across text, poster photo and voice note, with evidence a speaker can review.',
+    proof: 'Live text, audio and photo passed · 16 tests',
+    href: 'https://warningproof.vercel.app',
+    linkLabel: 'Open WarningProof',
+    visual: 'warning',
+    image: 'https://warningproof.vercel.app/cover.webp',
+    imageAlt: 'WarningProof premium cover with warning evidence shield',
+    wash: 'from-amber-100 via-orange-50 to-emerald-50',
+    accent: '#b45309',
+  },
+  {
+    title: 'TraceProof',
+    tag: 'Featured · Agent evaluation',
+    body: 'Finds the earliest provable failure in a recorded AI agent run, with exact evidence and honest misses published.',
+    proof: '103 tests · Pages live · tau false alarms 20 of 1,183',
+    href: 'https://sharif899.github.io/traceproof/',
+    linkLabel: 'Open TraceProof',
+    visual: 'trace',
+    image: 'https://raw.githubusercontent.com/Sharif899/traceproof/main/assets/cover.webp',
+    imageAlt: 'TraceProof premium cover with agent trajectory evidence',
+    wash: 'from-sky-100 via-cyan-50 to-emerald-50',
+    accent: '#0369a1',
   },
   {
     title: 'OsogboRent',
@@ -64,7 +90,7 @@ const projects: FeaturedProject[] = [
     title: 'WorldwideGigs',
     tag: 'Featured · Live jobs board',
     body: 'AI roles with honest Nigeria eligibility labels, clean apply routes and closed roles removed daily.',
-    proof: '315 live listings · 121 Nigeria eligible',
+    proof: '339 live listings · 128 Nigeria eligible',
     href: 'https://worldwidegigs.vercel.app',
     linkLabel: 'Open WorldwideGigs',
     visual: 'jobs',
@@ -367,7 +393,7 @@ export default function Featured() {
               Products people can <em className="text-pine">open, use and check.</em>
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
-              Live commerce, live property, live evaluation and open source proof. Swipe through the strongest work first.
+              Live AI evaluation, live Gemini safety checks, live commerce, live property and open source proof. Swipe through the strongest work first.
             </p>
           </div>
           <div className="flex gap-2">

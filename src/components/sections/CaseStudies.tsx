@@ -49,7 +49,7 @@ export default function CaseStudies() {
             </h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
               The repository speaks first. Real numbers, live links and honest
-              limits, checked 31 Dec 2026.
+              limits, checked 2 Jan 2027.
             </p>
             <div className="mt-8 overflow-x-auto border-y border-hairline">
               <table className="w-full text-left text-sm">
@@ -100,12 +100,13 @@ export default function CaseStudies() {
               ))}
             </ul>
             <h3 className="mt-14 font-display text-2xl font-medium text-ink">
-              Nine tools that encode how I evaluate
+              Strongest builds first
             </h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
-              Each one started as a problem I kept running into while doing the job.
-              The READMEs say where each tool stops. A tool that hides its limits is a
-              demo, not a tool.
+              Live AI products first, then the ML, security and commerce proof behind them.
+              Every build is responsive and checked on phone width screens, because that
+              is where users actually arrive. No native mobile app is claimed. The READMEs
+              say where each build stops, and a build that hides its limits is a demo, not proof.
             </p>
           </div>
         </Reveal>
@@ -199,7 +200,7 @@ export default function CaseStudies() {
           <div className="mt-16 md:mt-20">
             <h3 className="font-display text-2xl font-medium text-ink">More work</h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
-              Five more evaluation tools, one dispatch platform and one live product.
+              More evaluation tools, one dispatch platform and one live product.
               Listed briefly. The case studies above are the argument.
             </p>
             <ul className="mt-8 divide-y divide-hairline border-y border-hairline">

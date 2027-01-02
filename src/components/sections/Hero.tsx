@@ -84,7 +84,7 @@ export default function Hero() {
               <p className="mt-1 text-ink-soft">EvalForge live tasks</p>
             </div>
             <div className="rounded-2xl bg-amber-50 p-4">
-              <p className="font-display text-3xl text-amber-800">315</p>
+              <p className="font-display text-3xl text-amber-800">339</p>
               <p className="mt-1 text-ink-soft">WorldwideGigs listings</p>
             </div>
             <div className="rounded-2xl bg-sky-50 p-4">
