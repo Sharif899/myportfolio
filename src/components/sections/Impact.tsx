@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 
 const stats = [
-  { value: 300, suffix: '', label: 'live EvalForge tasks across 9 suites' },
+  { value: 500, suffix: '', label: 'live EvalForge tasks across 9 suites' },
   { value: 343, suffix: '', label: 'live WorldwideGigs listings checked' },
   { value: 57883, suffix: '', label: 'LedgerOps production lines, private by design' },
   { value: 12000, suffix: '+', label: 'responses scored at 99 percent quality' },

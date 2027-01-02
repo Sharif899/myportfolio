@@ -70,10 +70,10 @@ export const caseStudies: CaseStudy[] = [
     problem:
       'A benchmark score does not tell a team whether to ship. What decides a release is the failure, the evidence for it, and a gate that holds when safety fails. Most evaluation work stops at a toolkit and a demo run, so a reviewer cannot tell whether the numbers came from a real model or a script.',
     approach:
-      'A hosted service with accounts, organisations, private runs, background workers, a public leaderboard, blind human review, branded reports and authenticated mail. The live catalogue holds 300 tasks across 9 suites in English, Yoruba and Nigerian Pidgin. A stronger 500 task catalogue is merged in the repository with 309 tests passing and CI green, and it stays labelled merged, not live, until the deployment proves it.',
+      'A hosted service with accounts, organisations, private runs, background workers, a public leaderboard, blind human review, branded reports and authenticated mail. The live catalogue holds 500 tasks across 9 suites in English, Yoruba and Nigerian Pidgin, verified live on 2 January 2027, with 309 tests passing and CI green.',
     outcome:
-      'Live health checked 2 Jan 2027: database, worker, judge and mail all running, suites endpoint reporting 300 live tasks. Mobile and desktop private runs finished 15 of 15, viewer access is read only, duplicate email guard is deployed, and billing stays disabled until payout is proved. Wider Yoruba and Pidgin fluent validation is still outstanding and stated plainly.',
-    evidence: ['300 live tasks · 9 suites', '500 merged · 309 tests · CI green', 'Live health, worker, judge and mail running'],
+      'Live health checked 2 Jan 2027: database, worker, judge and mail all running, suites endpoint reporting 500 live tasks. Mobile and desktop private runs finished 15 of 15, viewer access is read only, duplicate email guard is deployed, and billing stays disabled until payout is proved. Wider Yoruba and Pidgin fluent validation is still outstanding and stated plainly.',
+    evidence: ['500 live tasks · 9 suites', '309 tests · CI green', 'Live health, worker, judge and mail running'],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'Render'],
     repo: 'https://github.com/Sharif899/evalforgeservice',
     live: 'https://evalforgeservice.onrender.com',
@@ -244,7 +244,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'EvalForge',
     description:
       'Hosted LLM evaluation service with private runs, blind human review, release gates and branded reports. English, Yoruba and Nigerian Pidgin tasks sit inside one honest catalogue, with wider fluent validation still outstanding and stated plainly.',
-    proof: '300 live tasks · 9 suites · 500 merged · 309 tests · billing disabled',
+    proof: '500 live tasks · 9 suites · 309 tests · billing disabled',
     repo: 'https://github.com/Sharif899/evalforgeservice',
     links: [{ label: 'Live site', href: 'https://evalforgeservice.onrender.com' }],
   },
@@ -340,7 +340,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'evalforgeservice',
     description:
       'Hosted LLM evaluation service. Submit a model with your own key, run scored evaluations in the background, and publish to a public leaderboard with blind human review.',
-    proof: 'Live on Render · 300 live tasks · 9 suites · 309 tests in repository · judge enabled · billing disabled',
+    proof: 'Live on Render · 500 live tasks · 9 suites · 309 tests in repository · judge enabled · billing disabled',
     repo: 'https://github.com/Sharif899/evalforgeservice',
     links: [{ label: 'Live site', href: 'https://evalforgeservice.onrender.com' }],
   },
@@ -417,7 +417,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
 ]
 
 export const githubProof = [
-  { project: 'EvalForge', proof: '300 live tasks · 9 suites · 500 merged · 309 tests', href: 'https://evalforgeservice.onrender.com' },
+  { project: 'EvalForge', proof: '500 live tasks · 9 suites · 309 tests', href: 'https://evalforgeservice.onrender.com' },
   { project: 'WarningProof', proof: 'Live text, audio and photo checks · 16 tests · CI green', href: 'https://warningproof.vercel.app' },
   { project: 'TraceProof', proof: '103 tests · Pages live · tau false alarms 20 of 1,183', href: 'https://sharif899.github.io/traceproof/' },
   { project: 'mlevaluationtoolkit', proof: '6,091 lines · 373 tests · CI and Pages live', href: 'https://github.com/Sharif899/mlevaluationtoolkit' },

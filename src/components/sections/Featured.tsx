@@ -25,7 +25,7 @@ const projects: FeaturedProject[] = [
     title: 'EvalForge',
     tag: 'Featured · Live product',
     body: 'LLM evaluation with private runs, blind review, release gates and reports a team can defend.',
-    proof: '300 live tasks · 500 merged · 309 tests',
+    proof: '500 live tasks · 309 tests',
     href: 'https://evalforgeservice.onrender.com',
     linkLabel: 'Open EvalForge',
     visual: 'eval',

@@ -80,7 +80,7 @@ export default function Hero() {
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
             <div className="rounded-2xl bg-emerald-50 p-4">
-              <p className="font-display text-3xl text-pine">300</p>
+              <p className="font-display text-3xl text-pine">500</p>
               <p className="mt-1 text-ink-soft">EvalForge live tasks</p>
             </div>
             <div className="rounded-2xl bg-amber-50 p-4">
