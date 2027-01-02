@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="550" viewBox="0 0 880 550" role="img" aria-label="WorldwideGigs live board summary, 343 live roles checked 2 Jan 2027">
+  <rect width="880" height="550" fill="#f4f7fb"/>
+  <rect width="880" height="318" fill="#0b2a44"/>
+  <text x="48" y="52" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#7dd3fc">VERIFIED REMOTE WORK</text>
+  <text x="46" y="112" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800" fill="#ffffff">WorldwideGigs</text>
+  <text x="48" y="148" font-family="Inter, Arial, sans-serif" font-size="19" fill="#dbeafe">Remote AI and software jobs with pay, country eligibility and</text>
+  <text x="48" y="174" font-family="Inter, Arial, sans-serif" font-size="19" fill="#dbeafe">checked date shown plainly before you apply.</text>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="48" y="202" width="178" height="82" rx="14" fill="#12395c" stroke="#2b587d"/>
+    <text x="68" y="242" font-size="34" font-weight="800" fill="#ffffff">343</text>
+    <text x="68" y="266" font-size="15" fill="#bfdbfe">live roles</text>
+    <rect x="242" y="202" width="178" height="82" rx="14" fill="#12395c" stroke="#2b587d"/>
+    <text x="262" y="242" font-size="34" font-weight="800" fill="#ffffff">129</text>
+    <text x="262" y="266" font-size="15" fill="#bfdbfe">Nigeria eligible</text>
+    <rect x="436" y="202" width="178" height="82" rx="14" fill="#12395c" stroke="#2b587d"/>
+    <text x="456" y="242" font-size="34" font-weight="800" fill="#ffffff">66</text>
+    <text x="456" y="266" font-size="15" fill="#bfdbfe">worldwide roles</text>
+    <rect x="630" y="202" width="202" height="82" rx="14" fill="#12395c" stroke="#2b587d"/>
+    <text x="650" y="242" font-size="30" font-weight="800" fill="#ffffff">2 Jan 2027</text>
+    <text x="650" y="266" font-size="15" fill="#bfdbfe">last checked</text>
+  </g>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="48" y="348" width="784" height="76" rx="16" fill="#ffffff" stroke="#dbe4ef"/>
+    <rect x="72" y="368" width="40" height="40" rx="10" fill="#e0f2fe"/>
+    <text x="84" y="395" font-size="19" font-weight="800" fill="#0369a1">T</text>
+    <text x="130" y="382" font-size="20" font-weight="800" fill="#102a43">Earth Science Expert</text>
+    <text x="130" y="406" font-size="16" fill="#526d82">Turing · Nigeria named on the official listing</text>
+    <rect x="716" y="370" width="92" height="34" rx="17" fill="#fef3c7"/>
+    <text x="736" y="392" font-size="14" font-weight="700" fill="#92400e">Direct apply</text>
+    <rect x="48" y="440" width="784" height="76" rx="16" fill="#ffffff" stroke="#dbe4ef"/>
+    <rect x="72" y="460" width="40" height="40" rx="10" fill="#dcfce7"/>
+    <text x="84" y="487" font-size="19" font-weight="800" fill="#166534">Y</text>
+    <text x="130" y="474" font-size="20" font-weight="800" fill="#102a43">Voice Recording Contributor</text>
+    <text x="130" y="498" font-size="16" fill="#526d82">YPAI · Remote, Nigeria on the official listing</text>
+    <rect x="716" y="462" width="92" height="34" rx="17" fill="#fef3c7"/>
+    <text x="736" y="484" font-size="14" font-weight="700" fill="#92400e">Direct apply</text>
+  </g>
+</svg>

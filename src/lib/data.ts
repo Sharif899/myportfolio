@@ -188,8 +188,8 @@ export const caseStudies: CaseStudy[] = [
     approach:
       'Daily checked listings from official boards, eligibility labelled as Nigeria eligible, worldwide or not confirmed, direct apply routes where possible, closed roles removed, and a validator plus test suite guarding the data. The board is responsive and built for phone first job hunting.',
     outcome:
-      '339 live listings checked 1 Jan 2027: 128 Nigeria eligible, 65 worldwide and 146 not confirmed, with 28 tests passing and the live data file verified. Not confirmed stays labelled not confirmed, never dressed up as eligible.',
-    evidence: ['339 live listings · 1 Jan 2027', '128 Nigeria eligible · 65 worldwide', '28 tests passing · validator OK'],
+      '343 live listings checked 2 Jan 2027: 129 Nigeria eligible, 66 worldwide and 148 not confirmed, with 28 tests passing and the live data file verified. Not confirmed stays labelled not confirmed, never dressed up as eligible.',
+    evidence: ['343 live listings · 2 Jan 2027', '129 Nigeria eligible · 66 worldwide', '28 tests passing · validator OK'],
     stack: ['JavaScript', 'Data validation', 'Vercel'],
     repo: 'https://github.com/Sharif899/worldwidegigs',
     live: 'https://worldwidegigs.vercel.app',
@@ -276,7 +276,7 @@ export const flagshipBuilds: FlagshipBuild[] = [
     title: 'WorldwideGigs',
     description:
       'Live AI jobs board with verified listings, clear Nigeria eligibility labels and clean apply routes. Listings are checked daily and closed roles are removed.',
-    proof: '339 live listings checked 1 Jan 2027 · 128 Nigeria eligible · 65 worldwide · 146 not confirmed · 28 tests passing',
+    proof: '343 live listings checked 2 Jan 2027 · 129 Nigeria eligible · 66 worldwide · 148 not confirmed · 28 tests passing',
     repo: 'https://github.com/Sharif899/worldwidegigs',
     links: [{ label: 'Live site', href: 'https://worldwidegigs.vercel.app' }],
   },
@@ -424,7 +424,7 @@ export const githubProof = [
   { project: 'ShieldProof', proof: '5,901 production lines · 77 tests · repository', href: 'https://github.com/Sharif899/ShieldProof' },
   { project: 'StockVault', proof: '22,438 production lines · 307 tests · repository', href: 'https://github.com/Sharif899/stockvault' },
   { project: 'LedgerOps', proof: 'Private repository · 57,883 lines · 599 tests · no public code link', href: 'https://github.com/Sharif899' },
-  { project: 'WorldwideGigs', proof: '339 listings · 128 Nigeria eligible · 28 tests', href: 'https://worldwidegigs.vercel.app' },
+  { project: 'WorldwideGigs', proof: '343 listings · 129 Nigeria eligible · 28 tests', href: 'https://worldwidegigs.vercel.app' },
   { project: 'Height Ventures', proof: 'Live full stack shop · owner admin · security audit', href: 'https://heightventures.vercel.app/' },
   { project: 'OsogboRent', proof: 'Live at osogborent.com · 15 properties checked 1 Jan 2027', href: 'https://osogborent.com' },
   { project: 'PsyLens', proof: '45 tests · model inference not run yet', href: 'https://github.com/Sharif899/PsyLens' },
