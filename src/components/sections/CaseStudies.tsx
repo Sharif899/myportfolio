@@ -103,7 +103,7 @@ export default function CaseStudies() {
               Strongest builds first
             </h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
-              Live AI products first, then the ML, security and commerce proof behind them.
+              Live AI first: EvalForge, WarningProof and TraceProof. Then ML, security and open source proof, private LedgerOps, and live jobs, commerce and property products.
               Every build is responsive and checked on phone width screens, because that
               is where users actually arrive. No native mobile app is claimed. The READMEs
               say where each build stops, and a build that hides its limits is a demo, not proof.
@@ -124,7 +124,7 @@ export default function CaseStudies() {
                     {study.index}
                   </p>
                   <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-faint">
-                    {study.year} · Open source
+                    {study.year} · {study.repo ? 'Open source' : 'Private build'}
                   </p>
                   <ul className="mt-4 flex flex-wrap gap-1.5">
                     {study.stack.map((tag) => (
@@ -145,13 +145,19 @@ export default function CaseStudies() {
                     ))}
                   </ul>
                   <p className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
-                    <a
-                      href={study.repo}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-pine no-underline hover:underline"
-                    >
-                      Repository
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
+                    {study.repo ? (
+                      <a
+                        href={study.repo}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-pine no-underline hover:underline"
+                      >
+                        Repository
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-muted">
+                        Private build · no public code link
+                      </span>
+                    )}
                     {study.live && (
                       <a
                         href={study.live}
@@ -200,7 +206,7 @@ export default function CaseStudies() {
           <div className="mt-16 md:mt-20">
             <h3 className="font-display text-2xl font-medium text-ink">More work</h3>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-soft">
-              More evaluation tools, one dispatch platform and one live product.
+              More evaluation tools and one dispatch platform, listed once each.
               Listed briefly. The case studies above are the argument.
             </p>
             <ul className="mt-8 divide-y divide-hairline border-y border-hairline">

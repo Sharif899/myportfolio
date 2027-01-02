@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { siteConfig } from '@/lib/data'
 
-const chips = ['EvalForge', 'OsogboRent', 'Height Ventures', 'WorldwideGigs', 'StockVault', 'LedgerOps']
+const chips = ['EvalForge', 'WarningProof', 'TraceProof', 'WorldwideGigs', 'StockVault', 'LedgerOps']
 const marquee = [...chips, 'mlevaluationtoolkit', 'ShieldProof', 'ClaimProof', 'TempTrail']
 
 export default function Hero() {

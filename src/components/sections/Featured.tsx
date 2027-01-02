@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 
 type Visual = 'eval' | 'rent' | 'food' | 'jobs' | 'stock' | 'ledger' | 'ml' | 'shield' | 'warning' | 'trace'
@@ -61,17 +61,67 @@ const projects: FeaturedProject[] = [
     accent: '#0369a1',
   },
   {
-    title: 'OsogboRent',
-    tag: 'Featured · Live in Osogbo',
-    body: 'Homes and shops for rent and sale, searchable by area, type and price, built for real local demand.',
-    proof: 'osogborent.com · 15 properties checked',
-    href: 'https://osogborent.com',
-    linkLabel: 'Open OsogboRent',
-    visual: 'rent',
-    image: '/featured/osogborent.svg',
-    imageAlt: 'OsogboRent live homepage',
-    wash: 'from-amber-100 via-orange-50 to-rose-50',
-    accent: '#9a3412',
+    title: 'mlevaluationtoolkit',
+    tag: 'Featured · Open source',
+    body: 'Calibration, error slices and confusion analysis that show where a classifier earns trust and where it does not.',
+    proof: '6,091 lines · 373 tests · Pages live',
+    href: 'https://github.com/Sharif899/mlevaluationtoolkit',
+    linkLabel: 'Open toolkit repository',
+    visual: 'ml',
+    image: '/featured/mlevaluationtoolkit.svg',
+    imageAlt: 'mlevaluationtoolkit live Pages frontpage',
+    wash: 'from-cyan-100 via-teal-50 to-lime-50',
+    accent: '#0f766e',
+  },
+  {
+    title: 'ShieldProof',
+    tag: 'Featured · Open source repository',
+    body: 'Senior security engineering proof with attack thinking, measured controls and tests behind every claim.',
+    proof: '5,901 production lines · 77 tests',
+    href: 'https://github.com/Sharif899/ShieldProof',
+    linkLabel: 'Open ShieldProof repository',
+    visual: 'shield',
+    image: '/featured/shieldproof.svg',
+    imageAlt: 'ShieldProof repository cover on GitHub, Sharif899',
+    wash: 'from-rose-100 via-orange-50 to-amber-50',
+    accent: '#be123c',
+  },
+  {
+    title: 'StockVault',
+    tag: 'Featured · Open source repository',
+    body: 'Inventory, orders, payments and audit proof where every unit is accounted for and every change is chained.',
+    proof: '22,438 production lines · 307 tests',
+    href: 'https://github.com/Sharif899/stockvault',
+    linkLabel: 'Open StockVault repository',
+    visual: 'stock',
+    image: '/featured/stockvault.svg',
+    imageAlt: 'StockVault repository frontpage on GitHub, Sharif899',
+    wash: 'from-violet-100 via-purple-50 to-pink-50',
+    accent: '#6d28d9',
+  },
+  {
+    title: 'LedgerOps',
+    tag: 'Featured · Private flagship',
+    body: 'Private operations platform built to sell, with measured size, a deep test suite and honest limits.',
+    proof: '57,883 production lines · 599 tests',
+    href: 'https://github.com/Sharif899',
+    linkLabel: 'Private build, GitHub profile',
+    visual: 'ledger',
+    wash: 'from-stone-200 via-amber-50 to-emerald-50',
+    accent: '#44403c',
+  },
+  {
+    title: 'WorldwideGigs',
+    tag: 'Featured · Live jobs board',
+    body: 'AI roles with honest Nigeria eligibility labels, clean apply routes and closed roles removed daily.',
+    proof: '339 live listings · 128 Nigeria eligible',
+    href: 'https://worldwidegigs.vercel.app',
+    linkLabel: 'Open WorldwideGigs',
+    visual: 'jobs',
+    image: '/featured/worldwidegigs339.svg',
+    imageAlt: 'WorldwideGigs live board summary, 339 live roles checked 1 Jan 2027',
+    wash: 'from-sky-100 via-blue-50 to-violet-50',
+    accent: '#1d4ed8',
   },
   {
     title: 'Height Ventures',
@@ -87,67 +137,17 @@ const projects: FeaturedProject[] = [
     accent: '#166534',
   },
   {
-    title: 'WorldwideGigs',
-    tag: 'Featured · Live jobs board',
-    body: 'AI roles with honest Nigeria eligibility labels, clean apply routes and closed roles removed daily.',
-    proof: '339 live listings · 128 Nigeria eligible',
-    href: 'https://worldwidegigs.vercel.app',
-    linkLabel: 'Open WorldwideGigs',
-    visual: 'jobs',
-    image: '/featured/worldwidegigs.svg',
-    imageAlt: 'WorldwideGigs live jobs board homepage',
-    wash: 'from-sky-100 via-blue-50 to-violet-50',
-    accent: '#1d4ed8',
-  },
-  {
-    title: 'StockVault',
-    tag: 'Featured · Open source',
-    body: 'Inventory, orders, payments and audit proof where every unit is accounted for and every change is chained.',
-    proof: '22,438 production lines · 307 tests',
-    href: 'https://github.com/Sharif899/stockvault',
-    linkLabel: 'Open StockVault',
-    visual: 'stock',
-    image: '/featured/stockvault.svg',
-    imageAlt: 'StockVault GitHub repository frontpage',
-    wash: 'from-violet-100 via-purple-50 to-pink-50',
-    accent: '#6d28d9',
-  },
-  {
-    title: 'LedgerOps',
-    tag: 'Featured · Private flagship',
-    body: 'Private operations platform built to sell, with measured size, a deep test suite and honest limits.',
-    proof: '57,883 production lines · 599 tests',
-    href: 'https://github.com/Sharif899',
-    linkLabel: 'See GitHub proof',
-    visual: 'ledger',
-    wash: 'from-stone-200 via-amber-50 to-emerald-50',
-    accent: '#44403c',
-  },
-  {
-    title: 'mlevaluationtoolkit',
-    tag: 'Featured · Open source',
-    body: 'Calibration, error slices and confusion analysis that show where a classifier earns trust and where it does not.',
-    proof: '6,091 lines · 373 tests · Pages live',
-    href: 'https://github.com/Sharif899/mlevaluationtoolkit',
-    linkLabel: 'Open the toolkit',
-    visual: 'ml',
-    image: '/featured/mlevaluationtoolkit.svg',
-    imageAlt: 'mlevaluationtoolkit live Pages frontpage',
-    wash: 'from-cyan-100 via-teal-50 to-lime-50',
-    accent: '#0f766e',
-  },
-  {
-    title: 'ShieldProof',
-    tag: 'Featured · Security proof',
-    body: 'Senior security engineering proof with attack thinking, measured controls and tests behind every claim.',
-    proof: '5,901 production lines · 77 tests',
-    href: 'https://github.com/Sharif899/ShieldProof',
-    linkLabel: 'Open ShieldProof',
-    visual: 'shield',
-    image: '/featured/shieldproof.svg',
-    imageAlt: 'ShieldProof live Pages frontpage',
-    wash: 'from-rose-100 via-orange-50 to-amber-50',
-    accent: '#be123c',
+    title: 'OsogboRent',
+    tag: 'Featured · Live in Osogbo',
+    body: 'Homes and shops for rent and sale, searchable by area, type and price, built for real local demand.',
+    proof: 'osogborent.com · 15 properties checked',
+    href: 'https://osogborent.com',
+    linkLabel: 'Open OsogboRent',
+    visual: 'rent',
+    image: '/featured/osogborent.svg',
+    imageAlt: 'OsogboRent live homepage',
+    wash: 'from-amber-100 via-orange-50 to-rose-50',
+    accent: '#9a3412',
   },
 ]
 
@@ -312,7 +312,7 @@ function FeaturedCard({ project, index, active, reduce, duplicate = false }: { p
         >
           {project.tag}
         </motion.p>
-        <h3 className="mt-4 font-display text-4xl font-medium italic leading-[1.02] text-ink sm:text-5xl">{project.title}</h3>
+        <h3 className="mt-4 break-words font-display text-[2rem] font-medium italic leading-[1.08] text-ink [overflow-wrap:anywhere] sm:text-5xl">{project.title}</h3>
         <p className="mt-3 text-base leading-relaxed text-ink-soft">{project.body}</p>
         <p className="mt-4 flex items-center gap-2 text-sm font-bold" style={{ color: project.accent }}>
           <span className={`h-2 w-2 rounded-full ${active && !reduce ? 'animate-ping' : ''}`} style={{ background: project.accent }} aria-hidden="true" />
@@ -331,6 +331,7 @@ export default function Featured() {
   const trackRef = useRef<HTMLDivElement>(null)
   const touchingRef = useRef(false)
   const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
   const reduce = useReducedMotion()
 
   const goTo = useCallback((index: number) => {
@@ -353,7 +354,7 @@ export default function Featured() {
       const track = trackRef.current
       const dt = Math.min(now - last, 50)
       last = now
-      if (track && !touchingRef.current && !document.hidden) {
+      if (track && !paused && !touchingRef.current && !document.hidden) {
         track.scrollLeft += dt * 0.045
         const first = track.children[0] as HTMLElement | undefined
         const duplicate = track.children[projects.length] as HTMLElement | undefined
@@ -366,7 +367,7 @@ export default function Featured() {
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-  }, [reduce])
+  }, [reduce, paused])
 
   const onScroll = () => {
     const track = trackRef.current
@@ -389,14 +390,18 @@ export default function Featured() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="kicker">Featured work</p>
-            <h2 id="featured-heading" className="mt-3 max-w-2xl font-display text-4xl font-medium leading-[1.05] text-ink md:text-6xl">
+            <h2 id="featured-heading" className="mt-3 max-w-2xl break-words font-display text-4xl font-medium leading-[1.08] text-ink md:text-6xl">
               Products people can <em className="text-pine">open, use and check.</em>
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
-              Live AI evaluation, live Gemini safety checks, live commerce, live property and open source proof. Swipe through the strongest work first.
+              Live AI first: EvalForge, WarningProof and TraceProof. Then ML, security and open source proof, private LedgerOps, and live jobs, commerce and property products. Swipe through the strongest work first.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={() => setPaused((v) => !v)} aria-pressed={paused} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3 text-sm font-bold text-ink shadow-sm transition hover:border-pine hover:text-pine">
+              {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
+              {paused ? 'Play moving cards' : 'Pause moving cards'}
+            </button>
             <motion.button type="button" whileHover={reduce ? undefined : { scale: 1.08, rotate: -4 }} whileTap={reduce ? undefined : { scale: 0.92 }} onClick={() => move(-1)} aria-label="Previous featured project" className="grid h-12 w-12 place-items-center rounded-full border border-hairline bg-white text-ink shadow-sm transition hover:border-pine hover:text-pine">
               <ArrowLeft size={19} aria-hidden="true" />
             </motion.button>
@@ -450,7 +455,7 @@ export default function Featured() {
           ))}
         </div>
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink-muted" aria-live="polite">
-          {projects[active].title} · {active + 1} of {projects.length}{reduce ? '' : ' · moving'}
+          {projects[active].title} · {active + 1} of {projects.length}{reduce ? '' : paused ? ' · paused' : ' · moving'}
         </p>
       </div>
     </section>

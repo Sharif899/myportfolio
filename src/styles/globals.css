@@ -10,6 +10,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 104px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -22,6 +23,10 @@
 
   body {
     @apply bg-paper text-ink font-body;
+  }
+
+  section[id] {
+    scroll-margin-top: 104px;
   }
 
   ::selection {

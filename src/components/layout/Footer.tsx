@@ -45,10 +45,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-hairline pt-6 text-sm text-ink-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Sherif Olabode. All rights reserved.</p>
+          <p>© 2027 Sherif Olabode. All rights reserved.</p>
           <p>
             Built by hand with Next.js. No template, no tracking, no cookies.
-            Last updated 29 December 2026.
+            Last updated 2 January 2027.
           </p>
         </div>
       </div>

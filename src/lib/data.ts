@@ -163,8 +163,24 @@ export const caseStudies: CaseStudy[] = [
     year: '2026',
   },
   {
-    id: 'worldwidegigs',
+    id: 'ledgerops',
     index: '07',
+    title: 'LedgerOps',
+    oneLiner: 'Private flagship operations platform built to sell, with measured size and honest limits.',
+    problem:
+      'Operations software that touches money and stock cannot be a demo. It needs audit trails, recovery paths and security that survives hostile input, and a buyer needs proof without the source being public.',
+    approach:
+      'A private repository by design, so there is no public code link here. The proof is the measured size, the deep test suite and CI, with limits stated in the private README: operating history is new, live Postgres is not verified, backups are unencrypted and no external penetration test has run yet.',
+    outcome:
+      '57,883 production lines and 599 tests passing with CI green. Private build, included here because the scale is real, and labelled private so nobody mistakes it for open source.',
+    evidence: ['57,883 production lines', '599 tests passing · CI green', 'Private build · no public code link'],
+    stack: ['Private repository', 'Security testing', 'CI'],
+    repo: '',
+    year: '2026',
+  },
+  {
+    id: 'worldwidegigs',
+    index: '08',
     title: 'WorldwideGigs',
     oneLiner: 'Live AI jobs board with honest Nigeria eligibility labels and clean apply routes.',
     problem:
@@ -181,7 +197,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'heightventures',
-    index: '08',
+    index: '09',
     title: 'Height Ventures',
     oneLiner: 'Full stack frozen food ordering with owner admin and itemised WhatsApp checkout.',
     problem:
@@ -198,7 +214,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'osogborent',
-    index: '09',
+    index: '10',
     title: 'OsogboRent',
     oneLiner: 'Live homes and shops platform for Osogbo, built for real local demand.',
     problem:
@@ -231,14 +247,6 @@ export const flagshipBuilds: FlagshipBuild[] = [
     proof: '300 live tasks · 9 suites · 500 merged · 309 tests · billing disabled',
     repo: 'https://github.com/Sharif899/evalforgeservice',
     links: [{ label: 'Live site', href: 'https://evalforgeservice.onrender.com' }],
-  },
-  {
-    title: 'OsogboRent',
-    description:
-      'Live homes and shops platform for Osogbo with search by area, type and price, a request board and agent tools. Real listings, real local demand and a product built for the city it serves.',
-    proof: 'Live at osogborent.com · 15 properties checked 28 Dec 2026',
-    repo: 'https://github.com/Sharif899/houseplug',
-    links: [{ label: 'Live site', href: 'https://osogborent.com' }],
   },
   {
     title: 'Height Ventures',
@@ -409,13 +417,16 @@ export const flagshipBuilds: FlagshipBuild[] = [
 ]
 
 export const githubProof = [
-  { project: 'Height Ventures', proof: 'Live full stack shop · Supabase admin · security audit', href: 'https://heightventures.vercel.app/' },
+  { project: 'EvalForge', proof: '300 live tasks · 9 suites · 500 merged · 309 tests', href: 'https://evalforgeservice.onrender.com' },
+  { project: 'WarningProof', proof: 'Live text, audio and photo checks · 16 tests · CI green', href: 'https://warningproof.vercel.app' },
+  { project: 'TraceProof', proof: '103 tests · Pages live · tau false alarms 20 of 1,183', href: 'https://sharif899.github.io/traceproof/' },
+  { project: 'mlevaluationtoolkit', proof: '6,091 lines · 373 tests · CI and Pages live', href: 'https://github.com/Sharif899/mlevaluationtoolkit' },
+  { project: 'ShieldProof', proof: '5,901 production lines · 77 tests · repository', href: 'https://github.com/Sharif899/ShieldProof' },
+  { project: 'StockVault', proof: '22,438 production lines · 307 tests · repository', href: 'https://github.com/Sharif899/stockvault' },
   { project: 'LedgerOps', proof: 'Private repository · 57,883 lines · 599 tests · no public code link', href: 'https://github.com/Sharif899' },
   { project: 'WorldwideGigs', proof: '339 listings · 128 Nigeria eligible · 28 tests', href: 'https://worldwidegigs.vercel.app' },
-  { project: 'mlevaluationtoolkit', proof: '6,091 lines · 373 tests · CI and Pages live', href: 'https://github.com/Sharif899/mlevaluationtoolkit' },
-  { project: 'Hackathon READMEs', proof: 'veilgrade, starforge, safetrade, worldwidegigs and orbitgrade upgraded 29 Dec 2026', href: 'https://github.com/Sharif899/veilgrade' },
-  { project: 'StockVault', proof: '22,438 production lines · 307 tests', href: 'https://github.com/Sharif899/stockvault' },
-  { project: 'evalforgeservice', proof: '300 live tasks · 9 suites · 309 tests in repository', href: 'https://evalforgeservice.onrender.com' },
+  { project: 'Height Ventures', proof: 'Live full stack shop · owner admin · security audit', href: 'https://heightventures.vercel.app/' },
+  { project: 'OsogboRent', proof: 'Live at osogborent.com · 15 properties checked 1 Jan 2027', href: 'https://osogborent.com' },
   { project: 'PsyLens', proof: '45 tests · model inference not run yet', href: 'https://github.com/Sharif899/PsyLens' },
   { project: 'ClaimProof', proof: '13 tests', href: 'https://sharif899.github.io/claimproof/' },
   { project: 'TempTrail', proof: '20 tests', href: 'https://sharif899.github.io/temptrail/' },
@@ -487,13 +498,6 @@ export const moreWork: MoreWorkItem[] = [
     repo: 'https://github.com/Sharif899/dispatchplatform',
   },
   {
-    title: 'mlevaluationtoolkit',
-    description:
-      'Precision, recall and F1, confusion analysis, error slices and calibration over saved predictions, expanded into a senior evaluation toolkit with live documentation.',
-    proof: '6,091 lines · 373 tests passing · CI and Pages live · accuracy 0.840 · ECE 0.091 to 0.046 after temperature scaling',
-    repo: 'https://github.com/Sharif899/mlevaluationtoolkit',
-  },
-  {
     title: 'sparkmlflowevalpipeline',
     description:
       'Pure-Python scoring (rubrics, factual checks, calibration, kappa), a PySpark job for distributed scoring, and MLflow run tracking and comparison.',
@@ -520,14 +524,6 @@ export const moreWork: MoreWorkItem[] = [
       'A multitenant AI evaluation platform: versioned suites, async runs, blind human review, release gates and an audit log.',
     proof: '58 tests · CI green · multitenant',
     repo: 'https://github.com/Sharif899/productionevalplatform',
-  },
-  {
-    title: 'OsogboRent',
-    description:
-      'Houses and shops for rent and sale in Osogbo, Nigeria. Search by area, type and price, with a request board and agent dashboard.',
-    proof: 'Live product · Next.js + Supabase · tests + CI green',
-    repo: 'https://github.com/Sharif899/houseplug',
-    live: 'https://osogborent.com',
   }
 ]
 

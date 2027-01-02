@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { motion, useInView, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 
 const stats = [
   { value: 300, suffix: '', label: 'live EvalForge tasks across 9 suites' },
@@ -11,31 +10,11 @@ const stats = [
 ]
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
-  const reduce = useReducedMotion()
-  const [shown, setShown] = useState(reduce ? value : 0)
-
-  useEffect(() => {
-    if (!inView) return
-    if (reduce) {
-      setShown(value)
-      return
-    }
-    let frame = 0
-    const start = performance.now()
-    const tick = (now: number) => {
-      const t = Math.min((now - start) / 1300, 1)
-      setShown(Math.round(value * (1 - Math.pow(1 - t, 3))))
-      if (t < 1) frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [inView, reduce, value])
-
+  // Final measured value only. No count up, so no false intermediate number
+  // is ever shown for a proof figure.
   return (
-    <span ref={ref}>
-      {shown.toLocaleString('en-GB')}
+    <span>
+      {value.toLocaleString('en-GB')}
       {suffix}
     </span>
   )
